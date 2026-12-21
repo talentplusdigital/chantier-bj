@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo · Chantier.bj</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped, trustworthy mobile app for tradespeople and homeowners in Benin; direct, warm, French.
+   IDEA: a site-board (panneau de chantier): terre-de-barre red clay ground, hi-vis yellow for money moments.
+   PICTURE: the working app itself, plus a live "where the money goes" escrow flow beside it.
+   COLOUR and TYPE: clay #a3401d dominant, charcoal support, hi-vis yellow accent; Archivo 800 titles, Archivo text.
+   LAYOUT: app column (max 460px) left, money-flow panel right on wide screens; stacked under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe9,#120d0a);--card:light-dark(#ffffff,#1e1612);--ink:light-dark(#1f1915,#f4ece5);--mut:light-dark(#6b5f57,#b4a69b);--line:light-dark(#e6dcd3,#33271f);--clay:light-dark(#a3401d,#c2552c);--clayd:light-dark(#7d2f14,#8f3a1a);--hv:#f5c400;--ok:light-dark(#1d7a46,#4cc082);--warn:light-dark(#b45309,#f59e0b);--bad:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,40px) max(4vw,12px);display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}#app{max-width:520px;margin:0 auto;width:100%}}
+#app{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(60,20,5,.45),0 0 0 1px var(--line);display:flex;flex-direction:column;min-height:720px}
+.top{background:var(--clay);color:#fff;padding:16px 18px 14px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand b{font-size:22px;font-weight:800;letter-spacing:-.01em}.brand b i{font-style:normal;color:var(--hv)}
+.seg{display:flex;background:rgba(0,0,0,.22);border-radius:12px;padding:3px;margin-top:12px}
+.seg button{flex:1;border:0;background:none;color:#fff;padding:9px 4px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;color:var(--clayd)}
+.body{flex:1;padding:16px 16px 24px;overflow-y:auto}
+h1{font-size:26px;line-height:1.1;margin:4px 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:18px;margin:20px 0 8px;font-weight:700}
+.mut{color:var(--mut);font-size:14px}
+.m{white-space:nowrap;font-variant-numeric:tabular-nums}
+input,textarea,select{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:46px}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--hv);outline-offset:1px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pro{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;cursor:pointer;background:var(--card);width:100%;text-align:left}
+.pro:hover{border-color:var(--clay)}
+.av{flex:none;width:52px;height:52px;border-radius:14px;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.av.lg{width:72px;height:72px;font-size:26px;border-radius:18px}
+.pro .n{font-weight:700}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.star{color:var(--hv);-webkit-text-stroke:.5px #a17f00}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--mut)}
+.tag.v{color:var(--ok)}.tag.sp{background:var(--hv);color:#1f1915}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:16px;cursor:pointer;background:var(--clay);color:#fff;min-height:50px;margin-top:12px}
+.btn.y{background:var(--hv);color:#1f1915}.btn.g{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}.btn.r{background:none;color:var(--bad);border:1.5px solid currentColor}
+.back{border:0;background:none;color:var(--clay);font-weight:700;padding:6px 0;cursor:pointer;min-height:40px}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pay button{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 4px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px}
+.pay button.on{border-color:var(--clay);box-shadow:inset 0 0 0 1.5px var(--clay)}
+.pay i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 4px}
+.brk{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.brk .t{font-weight:800;font-size:16px;border-top:1px dashed var(--line);margin-top:4px;padding-top:8px}
+.job{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;background:var(--card)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.s1{background:#6b5f57}.s2{background:var(--warn)}.s3{background:var(--clay)}.s4{background:var(--ok)}.s5{background:var(--bad)}.s6{background:#57534e}
+.steps{display:flex;gap:4px;margin:10px 0 4px}.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--ok)}
+.rev{border-top:1px solid var(--line);padding:10px 0}
+.stars button{border:0;background:none;font-size:28px;cursor:pointer;padding:0 2px;color:var(--line);min-width:40px;min-height:44px}
+.stars button.on{color:var(--hv)}
+.nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
+.nav button{flex:1;border:0;background:none;padding:12px 4px;font-weight:700;font-size:14px;color:var(--mut);cursor:pointer;min-height:54px}
+.nav button.on{color:var(--clay);box-shadow:inset 0 3px 0 var(--clay)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--bg);border-radius:14px;padding:12px}.kpi b{display:block;font-size:clamp(17px,4.5vw,21px);font-weight:800}
+.note{font-size:13px;color:var(--mut);background:var(--bg);border-left:3px solid var(--hv);padding:8px 10px;border-radius:6px;margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(20,10,5,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal>div{background:var(--card);border-radius:20px;padding:24px;max-width:360px;width:100%;text-align:center}
+.spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--clay);border-radius:50%;margin:0 auto 14px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;max-width:min(92vw,420px);z-index:10;display:none}
+/* side panel */
+.side h1{font-size:clamp(30px,4vw,44px);line-height:1.05}
+.flow{display:grid;gap:0;margin:22px 0}
+.node{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.node.esc{background:var(--clay);color:#fff;box-shadow:none}.node.plat{background:var(--hv);color:#1f1915;box-shadow:none}
+.node b{font-size:18px}.arrow{height:30px;margin-left:32px;border-left:3px dashed var(--clay);position:relative;font-size:13px;color:var(--mut);padding:5px 0 0 12px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.streams{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.streams li{background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:0 0 0 1px var(--line);font-size:15px}
+.streams b{display:block}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}
+.mv{text-align:right}.node.esc .fx{color:rgba(255,255,255,.8)}.node.plat .fx{color:#5a4a00}.back{margin-right:10px}.fx{color:var(--mut);font-size:.85em;font-weight:500}
+.cur{width:auto;min-height:36px;padding:4px 8px;font-size:14px;background:rgba(0,0,0,.22);color:#fff;border:0;border-radius:9px}
+.cur option{color:#1f1915}
+.dia{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 16px;margin:4px 0 14px;background:var(--ink);color:var(--card);cursor:pointer}
+.dia b{display:block;font-size:17px;margin-bottom:2px}.dia span{font-size:14px;opacity:.85}
+.dia.on{box-shadow:inset 0 0 0 3px var(--hv)}
+#bk[data-mode=local] .rem,#bk[data-mode=remote] .loc{display:none}
+.stg{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.stg .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--line)}
+.stg .k.ok{background:var(--ok);color:#fff}.stg .k.now{background:var(--clay);color:#fff}
+.stg img{width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-top:6px}
+.ph{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--ok)}
+label.btn{text-align:center}
+.dia.alt{background:var(--hv);color:#1f1915;padding:12px 16px}
+.q{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.q .pr{font-size:20px;font-weight:800}
+.q .btn{margin-top:8px;min-height:46px;padding:10px;font-size:15px}
+.tag.u{background:var(--bad);color:#fff}.tag.r{background:var(--ink);color:var(--card)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-weight:500;font-size:15px}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--clay)}
+#demo-bar{position:sticky;top:0;z-index:20;background:#f5c400;color:#1f1915;font:600 14px/1.35 Archivo,system-ui,sans-serif;padding:10px max(4vw,12px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#demo-bar a{color:#1f1915;font-weight:800}
+.side{display:none}.wrap{grid-template-columns:minmax(0,460px)!important;justify-content:center}
+</style>
+</head>
+<body>
+<div id="demo-bar"><span>Démonstration : artisans, avis et chantiers fictifs. Aucun paiement réel n'est effectué.</span><a href="/">← Retour à chantier.bj</a></div>
+<div class="wrap">
+  <main id="app" aria-live="polite"></main>
+  <aside class="side">
+    <h1>Every franc goes through escrow before it reaches the artisan</h1>
+    <p class="mut">Clients in Benin pay by Mobile Money (MTN MoMo, Moov Money, Celtiis Cash). Chantier.bj holds the funds, releases a materials deposit when work starts, and releases the balance once the client approves the job. The platform keeps its commission on each payment.</p>
+    <div id="flow"></div>
+    <h2>Remote projects for the diaspora</h2>
+    <p class="mut">A client in Lyon or Houston pays by card and follows prices in EUR or USD. The quote is split into stages (foundations, walls, slab, roof, finishing). For each stage the artisan uploads photos, an inspector visits the site, and only then can the client release that stage's money. A relative on site can follow the work but can never touch the funds.</p>
+    <h2>Job posts</h2>
+    <p class="mut">Clients who don't want to browse post a job for free. Verified artisans in that trade and city are alerted and send up to five quotes. The client compares price, timing and ratings, can book a paid site visit for measuring (deducted if that artisan is hired), and accepting a quote opens the escrow payment. Phone numbers stay hidden until the job is paid, so the deal stays on the platform.</p>
+    <h2>Revenue streams</h2>
+    <ul class="streams">
+      <li><b>Commission on each job</b><span class="mut">A percentage withheld from the artisan's payout (adjustable in the Platform view).</span></li>
+      <li><b>Client service fee</b><span class="mut">3% for local jobs; 5% for remote projects, which need more support and follow-up.</span></li>
+      <li><b>Inspection visits</b><span class="mut">A flat fee per stage on remote projects; pays the inspector, with a margin for the platform.</span></li>
+      <li><b>Urgent job posts</b><span class="mut">A small fee pins a job post to the top of the feed and alerts more artisans.</span></li>
+      <li><b>Pro listing</b><span class="mut">Monthly subscription to appear at the top of search, labelled "Sponsorisé".</span></li>
+      <li><b>Later</b><span class="mut">Materials through partner hardware stores, land and title checks with notaries, artisan micro-credit.</span></li>
+    </ul>
+    <p class="note">Prototype: the artisans, reviews and jobs are sample data and no real payment goes out. The USD rate is an editable placeholder; EUR uses the fixed CFA peg. Use the selector at the top to switch between client, artisan and platform.</p>
+  </aside>
+</div>
+<div id="toast"></div>
+<div id="modal"></div>
+<script>
+{
+const TR={macon:'Maçonnerie',soudure:'Soudure',menuiserie:'Menuiserie'};
+const CITIES=['Cotonou','Abomey-Calavi','Porto-Novo','Parakou','Bohicon'];
+const PM={mtn:{n:'MTN MoMo',c:'#ffcb05'},moov:{n:'Moov Money',c:'#0066b3'},celtiis:{n:'Celtiis Cash',c:'#e30613'},card:{n:'Carte Visa / Mastercard',c:'#1a1f71'}};
+const ST={sequestre:['Payé · en séquestre','s1'],encours:['Travaux en cours','s2'],termine:['Terminé · à valider','s3'],valide:['Validé · artisan payé','s4'],litige:['Litige · fonds bloqués','s5'],rembourse:['Remboursé au client','s6']};
+const SS={attente:['À venir',''],preuve:['Photos reçues · inspection à venir','s3'],inspecte:['Inspecté · à libérer','s2'],paye:['Payé à l\'artisan','s4']};
+const ORDER=['sequestre','encours','termine','valide'];
+const PRESET={macon:'Construction d\'une clôture en agglos',soudure:'Portail métallique sur mesure',menuiserie:'Fabrication de portes en bois'};
+const STAGES={macon:[['Fondations',20],['Élévation des murs',25],['Dalle',20],['Toiture',15],['Finitions',20]],soudure:[['Mesures et matériaux',30],['Fabrication en atelier',40],['Pose et peinture',30]],menuiserie:[['Achat du bois',30],['Fabrication',40],['Pose et finitions',30]]};
+const EUR=655.957;
+const pros0=[
+ {id:1,n:'Rodrigue Houngbédji',t:'macon',c:'Abomey-Calavi',p:15000,u:'jour',y:12,v:1,b:1,j:64,bio:'Fondations, élévation, dalle et crépissage. Équipe de 4 maçons, devis sous 48 h. Habitué des projets suivis depuis l\'étranger.',r:[{a:'Sèna A.',s:5,x:'Clôture de 40 m finie dans les délais, chantier propre.'},{a:'Paul K. (Bruxelles)',s:4.7,x:'Photos à chaque étape, j\'ai suivi la dalle depuis la Belgique.'}]},
+ {id:2,n:'Karim Sanni',t:'soudure',c:'Parakou',p:12000,u:'jour',y:9,v:1,b:0,j:41,bio:'Charpente métallique, hangars et réparations de citernes.',r:[{a:'Moussa B.',s:4.8,x:'Hangar solide, prix respecté.'}]},
+ {id:3,n:'Gildas Ahouansou',t:'menuiserie',c:'Porto-Novo',p:45000,u:'porte',y:15,v:1,b:0,j:88,bio:'Portes, fenêtres et meubles en iroko et en teck. Atelier à Ouando.',r:[{a:'Hortense D.',s:5,x:'Des portes magnifiques, je recommande.'},{a:'Eric T.',s:4.5,x:'Belle finition, livraison un peu tardive.'}]},
+ {id:4,n:'Fifamè Dossou',t:'menuiserie',c:'Cotonou',p:60000,u:'fenêtre',y:7,v:1,b:1,j:37,bio:'Menuiserie aluminium et bois : baies vitrées, placards, cuisines.',r:[{a:'Rachidi O.',s:4.9,x:'Cuisine posée en 3 jours, très pro.'}]},
+ {id:5,n:'Ulrich Agossou',t:'soudure',c:'Cotonou',p:85000,u:'m²',y:10,v:0,b:0,j:23,bio:'Portails, grilles de sécurité et garde-corps. Peinture antirouille comprise.',r:[{a:'Josiane H.',s:4.2,x:'Bon portail, mais il a fallu relancer pour la peinture.'}]},
+ {id:6,n:'Bienvenu Kpadonou',t:'macon',c:'Bohicon',p:12000,u:'jour',y:20,v:1,b:0,j:112,bio:'Maisons clés en main, carrelage et rénovation. 20 ans d\'expérience.',r:[{a:'Félicité G.',s:4.9,x:'Maison livrée comme prévu. Sérieux et honnête.'},{a:'Marc A.',s:4.6,x:'Bon maçon, communication à améliorer.'}]}
+];
+const def={role:'client',view:'home',trade:'',city:'',q:'',sel:1,jobSel:null,mode:'local',cur:'XOF',set:{com:10,fee:3,dfee:5,insp:15000,usd:570,boost:5000,urgent:1000,visit:5000},jobs:[],gigs:[],ptrade:'macon',gigSel:null,prefill:null,wd:0,draft:{q:0,p:0,r:0,c:''},proj:{n:300,avg:150000,dn:20,davg:6000000}};
+const KEY='chantierbj3';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const fresh=!S;if(fresh)S=JSON.parse(JSON.stringify(def));
+S.set=Object.assign({},def.set,S.set);S.proj=Object.assign({},def.proj,S.proj);
+if(!S.pros)S.pros=JSON.parse(JSON.stringify(pros0));
+const PH={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>{let s='<span class="m">'+Math.round(n).toLocaleString('fr-FR')+' FCFA</span>';if(S.cur==='EUR')s+=' <span class="m fx">≈ '+Math.round(n/EUR).toLocaleString('fr-FR')+' €</span>';else if(S.cur==='USD')s+=' <span class="m fx">≈ $'+Math.round(n/(S.set.usd||1)).toLocaleString('en-US')+'</span>';return '<span class="mv">'+s+'</span>'};
+const pro=id=>S.pros.find(p=>p.id===id);
+const rating=p=>p.r.length?(p.r.reduce((a,x)=>a+x.s,0)/p.r.length):0;
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const today=()=>new Date().toLocaleDateString('fr-FR');
+const calc=(a,r,ns)=>{const fee=Math.round(a*(r?S.set.dfee:S.set.fee)/100),com=Math.round(a*S.set.com/100),net=a-com,insp=r?ns*S.set.insp:0;return{fee,com,net,insp,dep:r?0:Math.round(net*.4),total:a+fee+insp}};
+const mkStages=(t,net)=>{const L=STAGES[t].map(([n,p])=>({n,p,amt:Math.round(net*p/100),st:'attente',note:'',photo:0}));L[L.length-1].amt=net-L.slice(0,-1).reduce((a,s)=>a+s.amt,0);return L};
+function mkJob(id,pid,title,a,st,m,ph,d,remote,x){const p=pro(pid),c=calc(a,remote,remote?STAGES[p.t].length:0);const j={id,pid,title,desc:'',a,...c,st,m,ph,date:d,rel:0,rated:0,remote:!!remote};
+ if(remote){j.stages=mkStages(p.t,c.net);Object.assign(j,x)}else j.rel=st==='encours'||st==='termine'?c.dep:st==='valide'?c.net:0;return j}
+if(fresh){const r=mkJob(1003,1,'Maison 3 chambres, plain-pied',18500000,'encours','card','','02/10/2026',true,{from:'Lyon, France',email:'client@exemple.fr',contact:'Tante Afi H. · 01 96 00 00 00'});
+ r.stages[0].st='paye';r.stages[0].photo=1;r.stages[0].note='Inspection du 20/10/2026 : fondations conformes au plan.';r.rel=r.stages[0].amt;r.stages[1].st='preuve';r.stages[1].photo=1;
+ S.gigs=[
+  {id:501,trade:'macon',title:'Dalle pour une extension de 40 m²',desc:'Extension à l\'arrière de la maison, fondations déjà faites. Il faut le ferraillage et le coulage de la dalle.',city:'Cotonou',q:'Akpakpa',date:'15/01/2027',budget:1500000,remote:false,urgent:false,photos:3,st:'open',quotes:[{qid:1,pid:6,price:1650000,days:12,mat:1,msg:'Ferraillage HA12, béton dosé à 350 kg. Matériaux compris.',visit:0},{qid:2,pid:1,price:1420000,days:10,mat:0,msg:'Main-d\'œuvre et petit matériel. Je peux passer mesurer cette semaine.',visit:0}]},
+  {id:502,trade:'soudure',title:'Grilles de sécurité pour 6 fenêtres',desc:'Fenêtres de 120 × 100 cm au rez-de-chaussée. Peinture noire souhaitée.',city:'Cotonou',q:'Fidjrossè',date:'05/01/2027',budget:0,remote:false,urgent:true,urgentFee:1000,photos:2,st:'open',quotes:[{qid:3,pid:5,price:420000,days:6,mat:1,msg:'Fer carré de 14, peinture antirouille et pose comprises.',visit:0}]},
+  {id:503,trade:'menuiserie',title:'Placards sur mesure pour 2 chambres',desc:'Deux placards de 2,4 m de large, portes coulissantes. Je vis à Montréal, ma sœur peut ouvrir la maison.',city:'Porto-Novo',q:'Ouando',date:'01/02/2027',budget:900000,remote:true,urgent:false,photos:4,st:'open',quotes:[]}];
+ S.jobs=[r,mkJob(1002,3,'4 portes intérieures en iroko',380000,'termine','mtn','0197000000','12/11/2026'),mkJob(1001,5,'Portail coulissant 4 m',250000,'encours','moov','0195000000','18/11/2026')]}
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3400)};
+const stars=v=>'<span class="star">★</span> <b>'+v.toFixed(1)+'</b>';
+const cstage=j=>j.stages.findIndex(s=>s.st!=='paye');
+
+function proCard(p){return `<button class="pro" data-act="open" data-v="${p.id}"><div class="av">${ini(p.n)}</div><div style="flex:1"><div class="row"><span class="n">${esc(p.n)}</span>${p.b?'<span class="tag sp">Sponsorisé</span>':''}</div><div class="mut">${TR[p.t]} · ${p.c} · ${p.y} ans d'expérience</div><div class="row" style="margin-top:4px">${stars(rating(p))}<span class="mut">(${p.r.length} avis · ${p.j} chantiers)</span>${p.v?'<span class="tag v">✓ Identité vérifiée</span>':''}</div><div style="margin-top:4px;font-size:14px">dès <b>${fmt(p.p)}</b> / ${p.u}</div></div></button>`}
+function list(){const q=S.q.toLowerCase();const L=S.pros.filter(p=>(!S.trade||p.t===S.trade)&&(!S.city||p.c===S.city)&&(!q||(p.n+' '+p.bio+' '+TR[p.t]).toLowerCase().includes(q))).sort((a,b)=>(b.b-a.b)||(rating(b)-rating(a)));return L.length?L.map(proCard).join(''):'<div class="empty">Aucun artisan ne correspond. Essayez une autre ville ou un autre métier.</div>'}
+function vHome(){const R=S.mode==='remote';return `<h1>Trouvez un artisan de confiance</h1>
+<button class="dia ${R?'on':''}" data-act="dia"><b>${R?'Projet à distance activé':'Vous vivez à l\'étranger ?'}</b><span>${R?'Paiement par étapes, photos et inspection avant chaque versement. Touchez pour revenir au mode local.':'Faites construire au pays sans mauvaise surprise : paiement par étapes, photos et inspection avant chaque versement.'}</span></button>
+<button class="dia alt" data-act="go" data-v="newgig"><b>Pas le temps de chercher ?</b><span>Publiez votre demande gratuitement et recevez jusqu'à 5 devis d'artisans vérifiés.</span></button>
+<input id="q" type="search" placeholder="Rechercher : portail, dalle, placard…" value="${esc(S.q)}" aria-label="Rechercher">
+<div class="chips">${['',...Object.keys(TR)].map(k=>`<button class="chip ${S.trade===k?'on':''}" data-act="trade" data-v="${k}">${k?TR[k]:'Tous'}</button>`).join('')}</div>
+<select id="city" aria-label="Ville"><option value="">Toutes les villes</option>${CITIES.map(c=>`<option ${S.city===c?'selected':''}>${c}</option>`).join('')}</select>
+<div id="list" style="margin-top:12px">${list()}</div>`}
+function vPro(){const p=pro(S.sel);return `<button class="back" data-act="go" data-v="home">← Retour</button>
+<div class="row" style="gap:14px"><div class="av lg">${ini(p.n)}</div><div><h1 style="margin:0">${esc(p.n)}</h1><div class="mut">${TR[p.t]} · ${p.c}</div></div></div>
+<div class="row" style="margin:12px 0">${stars(rating(p))}<span class="mut">${p.r.length} avis · ${p.j} chantiers · ${p.y} ans</span>${p.v?'<span class="tag v">✓ Identité vérifiée</span>':'<span class="tag">Identité non vérifiée</span>'}</div>
+<p>${esc(p.bio)}</p><p>Tarif indicatif : <b>${fmt(p.p)}</b> / ${p.u}</p>
+<button class="btn" data-act="go" data-v="book">Réserver et payer en sécurité</button>
+<p class="note">Votre argent reste bloqué chez Chantier.bj jusqu'à ce que vous validiez les travaux.</p>
+<h2>Avis clients</h2>${p.r.map(r=>`<div class="rev"><div class="row"><b>${esc(r.a)}</b>${stars(r.s)}</div><div>${esc(r.x)}</div></div>`).join('')}`}
+function brk(a){if(!(a>0))return '<span class="mut">Saisissez le montant du devis convenu avec l\'artisan.</span>';const R=S.mode==='remote',t=pro(S.sel).t,c=calc(a,R,STAGES[t].length);
+ if(!R)return `<div><span>Devis de l'artisan</span>${fmt(a)}</div><div><span>Frais de service (${S.set.fee} %)</span>${fmt(c.fee)}</div><div class="t"><span>Vous payez</span>${fmt(c.total)}</div><div class="mut"><span>Acompte matériaux versé au démarrage (40 %)</span>${fmt(c.dep)}</div><div class="mut"><span>Solde versé à la validation</span>${fmt(c.net-c.dep)}</div>`;
+ return `<div><span>Devis de l'artisan</span>${fmt(a)}</div><div><span>Frais Projet à distance (${S.set.dfee} %)</span>${fmt(c.fee)}</div><div><span>Inspections (${STAGES[t].length} × ${fmt(S.set.insp)})</span>${fmt(c.insp)}</div><div class="t"><span>Vous payez</span>${fmt(c.total)}</div>${mkStages(t,c.net).map((s,i)=>`<div class="mut"><span>Étape ${i+1} · ${s.n}</span>${fmt(s.amt)}</div>`).join('')}`}
+function vBook(){const p=pro(S.sel),pf=S.prefill&&S.prefill.pid===S.sel?S.prefill:null;return `<div id="bk" data-mode="${S.mode}"><button class="back" data-act="go" data-v="${pf?'gig':'pro'}">← ${pf?'Retour aux devis':esc(p.n)}</button><h1>Réserver ${TR[p.t].toLowerCase()}</h1>
+${pf?`<p class="note">Devis accepté de ${esc(p.n)} : ${fmt(pf.price)}.${pf.visit?` Visite de métré déjà payée : ${fmt(pf.visit)} déduits.`:''}</p>`:''}
+<div class="chips"><button class="chip ${S.mode==='local'?'on':''}" data-act="mode" data-v="local">Je suis au Bénin</button><button class="chip ${S.mode==='remote'?'on':''}" data-act="mode" data-v="remote">Je vis à l'étranger</button></div>
+<p class="note rem">Projet à distance : le devis est découpé en étapes. Pour chaque étape, l'artisan envoie des photos, un inspecteur Chantier.bj visite le chantier, puis vous libérez le paiement de l'étape.</p>
+<label for="ti">Travaux</label><input id="ti" value="${esc(pf?pf.ti:PRESET[p.t])}">
+<label for="de">Description</label><textarea id="de" placeholder="Dimensions, matériaux, accès au chantier…">${pf?esc(pf.de):''}</textarea>
+<div class="split"><div><label for="da">Date souhaitée</label><input id="da" type="date"></div><div><label for="qu">Quartier</label><input id="qu" placeholder="ex. Fidjrossè"></div></div>
+<label for="amt">Montant du devis (FCFA)</label><input id="amt" type="number" inputmode="numeric" min="1000" step="500" placeholder="ex. 250000" value="${pf?pf.amt:''}">
+<div class="loc"><label>Payer avec</label><div class="pay">${['mtn','moov','celtiis'].map(k=>`<button data-act="pm" data-v="${k}" class="${(S.pm||'mtn')===k?'on':''}"><i style="background:${PM[k].c}"></i>${PM[k].n}</button>`).join('')}</div>
+<label for="ph">Numéro Mobile Money</label><input id="ph" type="tel" inputmode="tel" placeholder="01 XX XX XX XX"></div>
+<div class="rem"><div class="split"><div><label for="fr">Vous habitez</label><input id="fr" placeholder="Paris, Montréal, Houston…"></div><div><label for="em">E-mail pour les rapports</label><input id="em" type="email" placeholder="vous@exemple.com"></div></div>
+<label for="ct">Contact de confiance sur place (facultatif)</label><input id="ct" placeholder="Nom et numéro d'un proche">
+<p class="mut" style="margin:6px 0 0">Il pourra suivre le chantier, mais jamais recevoir ni libérer l'argent.</p>
+<label>Payer avec</label><div class="pay" style="grid-template-columns:1fr"><button class="on" tabindex="-1"><i style="background:${PM.card.c}"></i>${PM.card.n}</button></div></div>
+<div class="brk" id="brk">${brk(pf?pf.amt:0)}</div>
+<button class="btn y" data-act="pay">Payer et bloquer les fonds</button></div>`}
+function jobCard(j,who){const p=pro(j.pid),i=ORDER.indexOf(j.st),ci=j.remote?cstage(j):-1;const bar=j.remote?j.stages.map(s=>`<span class="${s.st==='paye'?'on':''}"></span>`).join(''):ORDER.map((s,k)=>`<span class="${i>=k?'on':''}"></span>`).join('');
+ return `<button class="job" data-act="job" data-v="${j.id}"><div class="row" style="justify-content:space-between"><b>${esc(j.title)}</b><span class="pill ${ST[j.st][1]}">${ST[j.st][0]}</span></div><div class="mut">${j.remote?'À distance · '+esc(j.from)+' · ':''}${esc(p.n)} · ${j.date}</div><div>${fmt(j.total)}</div>${j.remote&&ci>=0&&j.st==='encours'?`<div class="mut">Étape ${ci+1}/${j.stages.length} · ${j.stages[ci].n} · ${SS[j.stages[ci].st][0]}</div>`:''}<div class="steps">${bar}</div></button>`}
+function vJobs(){return `<h1>Mes chantiers</h1>${S.jobs.length?S.jobs.map(j=>jobCard(j)).join(''):'<div class="empty">Aucun chantier pour l\'instant.</div>'}`}
+function starRow(k,l){return `<label>${l}</label><div class="stars">${[1,2,3,4,5].map(v=>`<button data-act="star" data-k="${k}" data-v="${v}" class="${S.draft[k]>=v?'on':''}" aria-label="${v} étoiles">★</button>`).join('')}</div>`}
+function stageList(j){const ci=cstage(j);return '<h2>Étapes du chantier</h2>'+j.stages.map((s,i)=>{const u=PH[j.id+'-'+i];return `<div class="stg"><span class="k ${s.st==='paye'?'ok':i===ci?'now':''}">${s.st==='paye'?'✓':i+1}</span><div><div class="row" style="justify-content:space-between"><b>${s.n}</b>${fmt(s.amt)}</div>${s.st!=='attente'||i===ci?`<span class="pill ${SS[s.st][1]||'s1'}">${SS[s.st][0]}</span>`:''}${u?`<img src="${u}" alt="Photo de l'étape ${esc(s.n)}">`:s.photo?'<div class="ph">Photos géolocalisées reçues</div>':''}${s.note?`<div class="mut">${esc(s.note)}</div>`:''}</div></div>`}).join('')}
+function rateBlock(j,p){if(j.rated)return `<p class="note">Merci ! Votre note de ${j.rated.toFixed(1)}/5 est publiée sur le profil de l'artisan.</p>`;return `<h2>Notez ${esc(p.n.split(' ')[0])}</h2>${starRow('q','Qualité du travail')}${starRow('p','Ponctualité')}${starRow('r','Respect du devis')}<label for="cm">Commentaire</label><textarea id="cm" placeholder="Qu'avez-vous apprécié ?">${esc(S.draft.c)}</textarea><button class="btn" data-act="rate">Publier mon avis</button>`}
+function vJob(){const j=S.jobs.find(x=>x.id===S.jobSel);if(!j)return vJobs();const p=pro(j.pid),A=S.role==='artisan';let act='';
+if(j.remote){const ci=cstage(j),s=j.stages[ci];
+ if(!A){if(j.st==='encours'&&s&&s.st==='inspecte')act=`<p>L'inspecteur a validé l'étape « ${s.n} ». Vous pouvez libérer son paiement.</p><button class="btn" data-act="relstage">Libérer ${fmt(s.amt)}</button>`;
+  else if(j.st==='encours'&&s)act=`<p class="mut">Prochaine action : ${s.st==='attente'?'l\'artisan envoie les photos de l\'étape « '+s.n+' ».':'visite de l\'inspecteur sous 48 h.'} Vous serez prévenu par e-mail et WhatsApp.</p>`;
+  else if(j.st==='sequestre')act=`<p class="mut">Fonds sécurisés. En attente du démarrage du chantier.</p>`;
+  if(['sequestre','encours'].includes(j.st))act+=`<button class="btn r" data-act="dispute">Signaler un problème</button>`;
+  if(j.st==='valide')act=rateBlock(j,p);}
+ else{if(j.st==='sequestre')act=`<button class="btn" data-act="start">Démarrer le chantier</button>`;
+  else if(j.st==='encours'&&s&&s.st==='attente')act=`<label class="btn" for="pf">Envoyer les photos de l'étape « ${s.n} »</label><input id="pf" type="file" accept="image/*" hidden><p class="mut">Les photos sont datées et géolocalisées. Un inspecteur passe ensuite sur le chantier.</p>`;
+  else if(j.st==='encours'&&s)act=`<p class="mut">${s.st==='preuve'?'En attente de la visite de l\'inspecteur.':'Inspection validée. En attente du client.'}</p>`;}}
+else if(!A){if(j.st==='termine')act=`<p>${esc(p.n)} indique que les travaux sont terminés. Vérifiez sur place, puis libérez le solde.</p><button class="btn" data-act="approve">Valider et libérer ${fmt(j.net-j.rel)}</button><button class="btn r" data-act="dispute">Signaler un problème</button><p class="note">Sans réponse de votre part sous 72 h, le solde est versé automatiquement.</p>`;
+ else if(j.st==='sequestre'||j.st==='encours')act=`<p class="mut">Fonds sécurisés. Vous pourrez valider dès que l'artisan aura marqué les travaux comme terminés.</p><button class="btn r" data-act="dispute">Signaler un problème</button>`;
+ else if(j.st==='valide')act=rateBlock(j,p);}
+else{if(j.st==='sequestre')act=`<button class="btn" data-act="start">Démarrer le chantier et recevoir l'acompte de ${fmt(j.dep)}</button>`;
+ else if(j.st==='encours')act=`<button class="btn" data-act="finish">Marquer les travaux comme terminés</button>`;
+ else if(j.st==='termine')act=`<p class="mut">En attente de validation du client.</p>`;}
+if(j.st==='litige')act=`<p class="note">Fonds bloqués. L'équipe Chantier.bj contacte les deux parties pour une médiation sous 48 h.</p>`;
+const open=!['valide','rembourse'].includes(j.st);
+return `<button class="back" data-act="go" data-v="${A?'missions':'jobs'}">← Retour</button><span class="pill ${ST[j.st][1]}">${ST[j.st][0]}</span><h1 style="margin-top:10px">${esc(j.title)}</h1><div class="mut">N° ${j.id} · ${esc(p.n)} · ${j.date} · ${PM[j.m].n}</div>
+${j.remote?`<p class="note">Projet à distance · client à ${esc(j.from)}${j.contact?` · contact sur place : ${esc(j.contact)} (lecture seule)`:''}</p>`:''}
+<div class="brk">${A?`<div><span>Devis</span>${fmt(j.a)}</div><div><span>Commission Chantier.bj (${Math.round(j.com/j.a*100)} %)</span>− ${fmt(j.com)}</div><div class="t"><span>Vous recevez</span>${fmt(j.net)}</div><div><span>Déjà versé</span>${fmt(j.rel)}</div>`:`<div><span>Payé</span>${fmt(j.total)}</div><div><span>Versé à l'artisan</span>${fmt(j.rel)}</div><div class="t"><span>Encore en séquestre</span>${fmt(open?j.net-j.rel:0)}</div>`}</div>${j.remote?stageList(j):''}${act}`}
+const G=()=>S.gigs.find(g=>g.id===S.gigSel);
+const GST={open:['Ouverte aux devis','s2'],attribue:['Attribuée · payée','s4']};
+function gigCard(g,a){const n=g.quotes.length;return `<button class="job" data-act="gig" data-v="${g.id}"><div class="row" style="justify-content:space-between"><b>${esc(g.title)}</b><span class="pill ${GST[g.st][1]}">${GST[g.st][0]}</span></div><div class="row mut" style="margin-top:2px">${TR[g.trade]} · ${esc(g.city)}${g.q?' · '+esc(g.q):''} · pour le ${esc(g.date)}${g.urgent?'<span class="tag u">Urgent</span>':''}${g.remote?'<span class="tag r">Client à l\'étranger</span>':''}</div><div style="margin-top:4px">${a?(g.budget?'Budget indicatif '+fmt(g.budget):'Budget non précisé')+` · ${n}/5 devis`:(n?`<b>${n} devis reçu${n>1?'s':''}</b>${g.st==='open'?' · à comparer':''}`:'<span class="mut">Aucun devis pour l\'instant</span>')}</div></button>`}
+const sortGigs=L=>L.slice().sort((a,b)=>(a.st==='open'?0:1)-(b.st==='open'?0:1)||(b.urgent-a.urgent)||(b.id-a.id));
+function vPost(){return `<h1>Mes demandes</h1><button class="btn" data-act="go" data-v="newgig" style="margin:0 0 14px">Publier une nouvelle demande</button>${S.gigs.length?sortGigs(S.gigs).map(g=>gigCard(g)).join(''):'<div class="empty">Vous n\'avez publié aucune demande.</div>'}`}
+function vNewGig(){return `<button class="back" data-act="go" data-v="post">← Mes demandes</button><h1>Publier une demande</h1><p class="mut" style="margin-top:-6px">Gratuit. Les artisans vérifiés de votre ville sont prévenus par SMS et vous envoient jusqu'à 5 devis.</p>
+<label>Métier</label><div class="chips ptr" style="margin-top:0">${Object.keys(TR).map(k=>`<button class="chip ${S.ptrade===k?'on':''}" data-act="ptrade" data-v="${k}">${TR[k]}</button>`).join('')}</div>
+<label for="gt">Votre besoin en une phrase</label><input id="gt" placeholder="ex. Portail coulissant de 4 m">
+<label for="gd">Détails</label><textarea id="gd" placeholder="Dimensions, matériaux souhaités, état du chantier, accès…"></textarea>
+<label for="gp">Photos du chantier (facultatif)</label><input id="gp" type="file" accept="image/*" multiple>
+<div class="split"><div><label for="gc">Ville</label><select id="gc">${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label for="gq">Quartier</label><input id="gq" placeholder="ex. Cadjèhoun"></div></div>
+<div class="split"><div><label for="gdt">Pour quand ?</label><input id="gdt" type="date"></div><div><label for="gb">Budget indicatif (FCFA)</label><input id="gb" type="number" inputmode="numeric" step="5000" placeholder="facultatif"></div></div>
+<label class="check"><input id="grm" type="checkbox" ${S.mode==='remote'?'checked':''}> Je vis à l'étranger : projet suivi à distance, avec inspections</label>
+<label class="check"><input id="gu" type="checkbox"> Urgent : en tête de liste et plus d'artisans alertés (${fmt(S.set.urgent)})</label>
+<button class="btn y" data-act="pubgig">Publier la demande</button><p class="mut" style="text-align:center;margin:8px 0 0">Votre numéro reste masqué jusqu'au paiement.</p>`}
+function vGig(){const g=G();if(!g)return S.role==='artisan'?vFeed():vPost();const A=S.role==='artisan';
+const head=`<button class="back" data-act="go" data-v="${A?'feed':'post'}">← ${A?'Demandes':'Mes demandes'}</button><span class="pill ${GST[g.st][1]}">${GST[g.st][0]}</span><h1 style="margin-top:10px">${esc(g.title)}</h1><div class="row mut">${TR[g.trade]} · ${esc(g.city)}${g.q?' · '+esc(g.q):''} · pour le ${esc(g.date)}${g.urgent?'<span class="tag u">Urgent</span>':''}${g.remote?'<span class="tag r">Client à l\'étranger</span>':''}</div><p>${esc(g.desc)}</p><div class="mut">${g.photos?g.photos+' photo'+(g.photos>1?'s':'')+' jointe'+(g.photos>1?'s':'')+' · ':''}${g.budget?'Budget indicatif '+fmt(g.budget):'Budget non précisé'}</div>`;
+if(A){const done=g.quotes.map(q=>q.pid),can=S.pros.filter(p=>p.t===g.trade&&!done.includes(p.id)),vis=g.quotes.filter(q=>q.visit);
+ let f;if(g.st!=='open')f='<p class="note">Cette demande a été attribuée.</p>';else if(g.quotes.length>=5)f='<p class="note">5 devis reçus : la demande est complète.</p>';else if(!can.length)f='<p class="note">Démo : tous les artisans de ce métier ont déjà répondu.</p>';
+ else f=`<h2>Envoyer un devis (${g.quotes.length}/5 reçus)</h2><label for="qas">Répondre en tant que (démo)</label><select id="qas">${can.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</select>
+<div class="split"><div><label for="qp">Prix total (FCFA)</label><input id="qp" type="number" inputmode="numeric" step="5000"></div><div><label for="qd">Durée (jours)</label><input id="qd" type="number" inputmode="numeric" min="1"></div></div>
+<label class="check"><input id="qm" type="checkbox" checked> Matériaux compris dans le prix</label><label for="qmsg">Message au client</label><textarea id="qmsg" placeholder="Ce que comprend votre prix, vos disponibilités…"></textarea><p class="mut" style="margin:6px 0 0">Les numéros de téléphone sont masqués jusqu'au paiement.</p><button class="btn" data-act="sendq">Envoyer le devis</button>`;
+ return head+(vis.length?`<p class="note">Visite de métré payée par le client pour : ${vis.map(q=>esc(pro(q.pid).n)).join(', ')}. Fixez le créneau via la messagerie.</p>`:'')+f}
+const Q=g.quotes,min=Math.min(...Q.map(q=>q.price)),best=Math.max(...Q.map(q=>rating(pro(q.pid))));
+const ql=Q.length?Q.slice().sort((a,b)=>a.price-b.price).map(q=>{const p=pro(q.pid),won=g.qid===q.qid;return `<div class="q" ${won?'style="border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)"':''}><div class="row" style="gap:12px"><div class="av">${ini(p.n)}</div><div style="flex:1"><div class="row"><b>${esc(p.n)}</b>${q.price===min&&Q.length>1?'<span class="tag sp">Moins cher</span>':''}${rating(p)===best&&Q.length>1?'<span class="tag v">Mieux noté</span>':''}</div><div class="row mut">${stars(rating(p))} · ${p.j} chantiers · ${p.c}${p.v?' · ✓ vérifié':''}</div></div></div>
+<div class="row" style="justify-content:space-between;margin-top:10px"><span class="pr">${fmt(q.price)}</span><span class="mut">${q.days} jour${q.days>1?'s':''} · ${q.mat?'matériaux compris':'hors matériaux'}</span></div>${q.msg?`<p style="margin:6px 0">${esc(q.msg)}</p>`:''}<div class="mut" style="font-size:13px">Coordonnées visibles après paiement.</div>
+${q.visit?`<div class="ph">Visite de métré payée · ${fmt(q.visit)} déduits si vous le choisissez</div>`:''}
+${g.st==='open'?`<div class="split">${q.visit?'<span></span>':`<button class="btn g" data-act="visit" data-v="${q.qid}">Visite de métré · ${fmt(S.set.visit)}</button>`}<button class="btn" data-act="acceptq" data-v="${q.qid}">Accepter et payer</button></div>`:won?`<button class="btn g" data-act="job" data-v="${g.jobId}">Voir le chantier</button>`:''}</div>`}).join(''):`<div class="empty">Les artisans de ${esc(g.city)} ont été prévenus. Les premiers devis arrivent en général sous 24 h.</div>`;
+return head+`<h2>Devis reçus (${Q.length}/5)</h2>${g.remote&&g.st==='open'&&Q.length?'<p class="note">Client à l\'étranger : la visite de métré est faite par l\'artisan avec un inspecteur Chantier.bj, qui vous envoie photos et mesures.</p>':''}${ql}`}
+function vFeed(){const L=sortGigs(S.gigs.filter(g=>g.st==='open'));return `<h1>Demandes près de chez vous</h1><p class="note">Démo : toutes les demandes sont visibles. En réel, chaque artisan voit celles de son métier et de sa ville, et les artisans Pro sont alertés en premier.</p>${L.length?L.map(g=>gigCard(g,1)).join(''):'<div class="empty">Aucune demande ouverte pour l\'instant.</div>'}`}
+function vMissions(){return `<h1>Mes missions</h1><p class="note">Démo : vous jouez chaque artisan pour faire avancer les chantiers.</p>${S.jobs.map(j=>jobCard(j,'a')).join('')||'<div class="empty">Aucune mission.</div>'}`}
+function vWallet(){const rel=S.jobs.reduce((a,j)=>a+j.rel,0),bal=rel-S.wd,me=pro(1);return `<h1>Portefeuille</h1><div class="kpi"><div><span class="mut">Solde disponible</span><b>${fmt(bal)}</b></div><div><span class="mut">Total reçu</span><b>${fmt(rel)}</b></div></div><button class="btn y" data-act="withdraw" ${bal<=0?'disabled style="opacity:.5"':''}>Retirer vers mon Mobile Money</button>
+<h2>Visibilité</h2><p>Apparaissez en tête des résultats avec le badge Sponsorisé pour <b>${fmt(S.set.boost)}</b>/mois.</p><button class="btn ${me.b?'g':''}" data-act="boost">${me.b?'Arrêter l\'abonnement Pro':'Devenir Pro'}</button>`}
+function vRev(){const J=S.jobs,sum=f=>J.reduce((a,j)=>a+f(j),0),closed=j=>['valide','rembourse'].includes(j.st);
+const gmv=sum(j=>j.st==='rembourse'?0:j.a),earned=sum(j=>j.st==='valide'?j.fee+j.com+j.insp:0),pend=sum(j=>closed(j)?0:j.fee+j.com+j.insp),escr=sum(j=>closed(j)?0:j.net-j.rel),insp=sum(j=>j.insp),boosts=S.pros.filter(p=>p.b).length;
+const P=S.proj,pr=P.n*P.avg*(S.set.com+S.set.fee)/100+P.dn*P.davg*(S.set.com+S.set.dfee)/100+P.dn*S.set.insp+boosts*S.set.boost;
+const lit=J.filter(j=>j.st==='litige'),ins=[],GG=S.gigs,urg=GG.reduce((a,g)=>a+(g.urgentFee||0),0),vis=GG.reduce((a,g)=>a+g.quotes.filter(q=>q.visit).length,0),acc=GG.filter(g=>g.st==='attribue').length;J.forEach(j=>j.remote&&j.st==='encours'&&j.stages.forEach((s,i)=>s.st==='preuve'&&ins.push([j,s,i])));
+return `<h1>Revenus de la plateforme</h1>
+${ins.length?`<h2>Inspections à faire</h2>${ins.map(([j,s,i])=>{const u=PH[j.id+'-'+i];return `<div class="job"><b>${esc(j.title)}</b><div class="mut">Étape « ${s.n} » · ${esc(pro(j.pid).n)} · client à ${esc(j.from)}</div>${u?`<img src="${u}" alt="" style="width:100%;max-height:140px;object-fit:cover;border-radius:10px;margin-top:6px">`:'<div class="ph">Photos géolocalisées reçues</div>'}<div class="split"><button class="btn g" data-act="inspko" data-v="${j.id}:${i}">Non conforme</button><button class="btn" data-act="inspok" data-v="${j.id}:${i}">Inspection OK</button></div></div>`}).join('')}`:''}
+<div class="kpi" style="margin-top:12px"><div><span class="mut">Volume des chantiers</span><b>${fmt(gmv)}</b></div><div><span class="mut">En séquestre</span><b>${fmt(escr)}</b></div><div><span class="mut">Revenus encaissés</span><b>${fmt(earned)}</b></div><div><span class="mut">Revenus en attente</span><b>${fmt(pend)}</b></div><div><span class="mut">Frais d'inspection</span><b>${fmt(insp)}</b></div><div><span class="mut">Abonnements Pro</span><b>${boosts} × ${fmt(S.set.boost)}</b></div><div><span class="mut">Demandes publiées</span><b>${GG.length} · ${acc} attribuée${acc>1?'s':''}</b></div><div><span class="mut">Options Urgent</span><b>${fmt(urg)}</b></div><div><span class="mut">Visites de métré payées</span><b>${vis}</b></div><div><span class="mut">Devis par demande</span><b>${GG.length?(GG.reduce((a,g)=>a+g.quotes.length,0)/GG.length).toFixed(1):'0'}</b></div></div>
+${lit.length?`<h2>Litiges à arbitrer</h2>${lit.map(j=>`<div class="job"><b>${esc(j.title)}</b><div class="mut">${esc(pro(j.pid).n)} · ${fmt(j.net-j.rel)} bloqués</div><div class="split"><button class="btn g" data-act="refund" data-v="${j.id}">Rembourser le client</button><button class="btn" data-act="release" data-v="${j.id}">Payer l'artisan</button></div></div>`).join('')}`:''}
+<h2>Réglages</h2><label for="com" data-l="Commission artisan">Commission artisan : ${S.set.com} %</label><input id="com" type="range" min="0" max="20" value="${S.set.com}"><label for="fee" data-l="Frais de service, client local">Frais de service, client local : ${S.set.fee} %</label><input id="fee" type="range" min="0" max="10" value="${S.set.fee}"><label for="dfee" data-l="Frais Projet à distance">Frais Projet à distance : ${S.set.dfee} %</label><input id="dfee" type="range" min="0" max="15" value="${S.set.dfee}">
+<div class="split"><div><label for="ins">Inspection par étape (FCFA)</label><input id="ins" type="number" step="1000" value="${S.set.insp}"></div><div><label for="bst">Abonnement Pro (FCFA/mois)</label><input id="bst" type="number" step="500" value="${S.set.boost}"></div></div>
+<div class="split"><div><label for="urg">Option Urgent (FCFA)</label><input id="urg" type="number" step="500" value="${S.set.urgent}"></div><div><label for="vis">Visite de métré (FCFA)</label><input id="vis" type="number" step="500" value="${S.set.visit}"></div></div>
+<label for="usd">Taux USD indicatif (FCFA pour 1 $)</label><input id="usd" type="number" step="1" value="${S.set.usd}">
+<h2>Projection mensuelle</h2><div class="split"><div><label for="pn">Chantiers locaux / mois</label><input id="pn" type="number" value="${P.n}"></div><div><label for="pa">Panier moyen local</label><input id="pa" type="number" step="5000" value="${P.avg}"></div><div><label for="pdn">Projets diaspora actifs</label><input id="pdn" type="number" value="${P.dn}"></div><div><label for="pda">Panier moyen diaspora</label><input id="pda" type="number" step="100000" value="${P.davg}"></div></div>
+<div class="brk"><div class="t"><span>Revenu estimé</span>${fmt(pr)}</div><div class="mut"><span>Hypothèse : chaque projet diaspora est facturé une fois et passe une inspection par mois ; avant frais de l'agrégateur.</span></div></div><p class="note">Les nouveaux réglages s'appliquent aux prochaines réservations ; les chantiers déjà payés gardent leurs conditions.</p>`}
+function flow(){const a=100000,c=calc(a);return `<div class="flow"><div class="node"><span>Le client paie (devis ${fmt(a)} + frais ${S.set.fee} %)</span><b>${fmt(c.total)}</b></div><div class="arrow">MTN MoMo · Moov Money · Celtiis Cash · carte</div><div class="node esc"><span>Séquestre Chantier.bj</span><b>${fmt(c.total)}</b></div><div class="arrow">au démarrage puis à la validation</div><div class="split"><div class="node"><span>Artisan : acompte 40 % + solde</span><b>${fmt(c.net)}</b></div><div class="node plat"><span>Plateforme : frais + commission ${S.set.com} %</span><b>${fmt(c.fee+c.com)}</b></div></div></div>`}
+const NAV={client:[['home','Trouver'],['post','Demandes'],['jobs','Chantiers']],artisan:[['feed','Demandes'],['missions','Missions'],['wallet','Portefeuille']],admin:[['rev','Revenus']]};
+const V={post:vPost,newgig:vNewGig,gig:vGig,feed:vFeed,home:vHome,pro:vPro,book:vBook,jobs:vJobs,job:vJob,missions:vMissions,wallet:vWallet,rev:vRev};
+const navOn=v=>({pro:'home',book:S.prefill&&S.prefill.pid===S.sel?'post':'home',newgig:'post',gig:S.role==='artisan'?'feed':'post',job:S.role==='artisan'?'missions':'jobs'}[v]||v);
+function render(){document.getElementById('app').innerHTML=`<header class="top"><div class="brand"><b>Chantier<i>.bj</i></b><select id="cur" class="cur" aria-label="Devise affichée">${[['XOF','FCFA'],['EUR','FCFA + €'],['USD','FCFA + $']].map(([k,l])=>`<option value="${k}" ${S.cur===k?'selected':''}>${l}</option>`).join('')}</select></div><div class="seg" role="tablist">${[['client','Client'],['artisan','Artisan'],['admin','Plateforme']].map(([k,l])=>`<button role="tab" aria-selected="${S.role===k}" class="${S.role===k?'on':''}" data-act="role" data-v="${k}">${l}</button>`).join('')}</div></header><div class="body">${V[S.view]()}</div><nav class="nav">${NAV[S.role].map(([k,l])=>`<button class="${navOn(S.view)===k?'on':''}" data-act="go" data-v="${k}">${l}</button>`).join('')}</nav>`;document.getElementById('flow').innerHTML=flow();save()}
+const J=()=>S.jobs.find(x=>x.id===S.jobSel);
+const stageOf=v=>{const [id,i]=v.split(':');const j=S.jobs.find(x=>x.id===+id);return [j,j.stages[+i]]};
+const A={
+ role:v=>{S.role=v;S.view=NAV[v][0][0];render()},
+ go:v=>{S.view=v;render();document.querySelector('.body').scrollTop=0},
+ trade:v=>{S.trade=v;render()},
+ dia:()=>{S.mode=S.mode==='remote'?'local':'remote';if(S.mode==='remote'&&S.cur==='XOF')S.cur='EUR';render();toast(S.mode==='remote'?'Projet à distance activé. Choisissez un artisan.':'Mode local activé.')},
+ mode:v=>{S.mode=v;document.getElementById('bk').dataset.mode=v;document.querySelectorAll('[data-act=mode]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.getElementById('brk').innerHTML=brk(+document.getElementById('amt').value);save()},
+ open:v=>{S.sel=+v;S.prefill=null;A.go('pro')},
+ gig:v=>{S.gigSel=+v;A.go('gig')},
+ ptrade:v=>{S.ptrade=v;document.querySelectorAll('.ptr .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===v));save()},
+ pubgig:()=>{const g=id=>document.getElementById(id),ti=g('gt').value.trim(),de=g('gd').value.trim();
+  if(ti.length<5)return toast('Décrivez votre besoin en une phrase.');if(de.length<10)return toast('Ajoutez quelques détails pour des devis plus justes.');
+  const d=g('gdt').value,u=g('gu').checked,gig={id:600+S.gigs.length+Math.floor(Math.random()*9000),trade:S.ptrade,title:ti,desc:de,city:g('gc').value,q:g('gq').value.trim(),date:d?d.split('-').reverse().join('/'):'à convenir',budget:Math.max(0,+g('gb').value||0),remote:g('grm').checked,urgent:u,urgentFee:u?S.set.urgent:0,photos:g('gp').files?g('gp').files.length:0,st:'open',quotes:[]};
+  const done=()=>{S.gigs.unshift(gig);S.gigSel=gig.id;S.view='gig';document.getElementById('modal').innerHTML='';render();toast('Demande publiée. Les artisans en '+TR[gig.trade].toLowerCase()+' de '+gig.city+' sont prévenus par SMS.')};
+  if(!u)return done();document.getElementById('modal').innerHTML=`<div class="modal"><div><div class="spin"></div><b>Option Urgent : ${fmt(S.set.urgent)}</b><p class="mut">Approuvez la demande de paiement Mobile Money sur votre téléphone (démo).</p></div></div>`;setTimeout(done,1500)},
+ sendq:()=>{const g=G(),v=id=>document.getElementById(id),price=+v('qp').value,days=+v('qd').value,msg=v('qmsg').value.trim();
+  if(!(price>=1000))return toast('Indiquez votre prix total.');if(!(days>=1))return toast('Indiquez la durée des travaux.');if(/(\d[\s.\-]?){8,}/.test(msg))return toast('Pas de numéro de téléphone : les coordonnées sont échangées après paiement.');
+  g.quotes.push({qid:Date.now()%1e7,pid:+v('qas').value,price,days,mat:v('qm').checked?1:0,msg,visit:0});render();toast('Devis envoyé. Le client est notifié.')},
+ visit:v=>{const g=G(),q=g.quotes.find(x=>x.qid===+v),p=pro(q.pid);document.getElementById('modal').innerHTML=`<div class="modal"><div><div class="spin"></div><b>Visite de métré : ${fmt(S.set.visit)}</b><p class="mut">${g.remote?'Paiement par carte sur la page sécurisée (démo).':'Approuvez la demande Mobile Money sur votre téléphone (démo).'}</p></div></div>`;
+  setTimeout(()=>{q.visit=S.set.visit;document.getElementById('modal').innerHTML='';render();toast(p.n.split(' ')[0]+' vous propose un créneau dans la messagerie'+(g.remote?', avec un inspecteur.':'.'))},1500)},
+ acceptq:v=>{const g=G(),q=g.quotes.find(x=>x.qid===+v);S.sel=q.pid;S.mode=g.remote?'remote':'local';if(g.remote&&S.cur==='XOF')S.cur='EUR';S.prefill={gid:g.id,qid:q.qid,pid:q.pid,price:q.price,visit:q.visit||0,amt:Math.max(1000,q.price-(q.visit||0)),ti:g.title,de:g.desc};A.go('book')},
+ job:v=>{S.jobSel=+v;S.draft={q:0,p:0,r:0,c:''};A.go('job')},
+ pm:v=>{S.pm=v;document.querySelectorAll('.loc .pay button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))},
+ pay:()=>{const g=id=>document.getElementById(id).value.trim(),a=+g('amt'),ti=g('ti'),R=S.mode==='remote',ph=g('ph').replace(/\D/g,'');
+  if(!ti)return toast('Décrivez les travaux.');if(!(a>=1000))return toast('Indiquez le montant du devis (1 000 FCFA minimum).');
+  if(R){if(!g('fr'))return toast('Indiquez où vous habitez.');if(!/^\S+@\S+\.\S+$/.test(g('em')))return toast('Indiquez un e-mail valide pour recevoir les rapports.')}
+  else if(!/^01\d{8}$/.test(ph))return toast('Numéro invalide : 10 chiffres commençant par 01.');
+  const m=R?'card':(S.pm||'mtn'),p=pro(S.sel),c=calc(a,R,STAGES[p.t].length),d=g('da'),x={from:g('fr'),email:g('em'),contact:g('ct')},desc=g('de');
+  document.getElementById('modal').innerHTML=`<div class="modal"><div><div class="spin"></div><b>Paiement de ${fmt(c.total)}</b><p class="mut">${R?'Ouverture de la page de paiement sécurisée de l\'agrégateur pour votre carte (démo).':`Une demande ${PM[m].n} a été envoyée au ${ph.replace(/(\d{2})(?=\d)/g,'$1 ')}. Approuvez-la sur votre téléphone avec votre code secret.`}</p></div></div>`;
+  const pf=S.prefill&&S.prefill.pid===S.sel?S.prefill:null;
+  setTimeout(()=>{const id=1004+Math.floor(Math.random()*8000);if(pf){const gg=S.gigs.find(x=>x.id===pf.gid);if(gg){gg.st='attribue';gg.qid=pf.qid;gg.jobId=id}S.prefill=null}S.jobs.unshift({...mkJob(id,S.sel,ti,a,'sequestre',m,ph,d?d.split('-').reverse().join('/'):'à convenir',R,x),desc});document.getElementById('modal').innerHTML='';S.jobSel=id;S.view='job';render();toast('Paiement reçu. Les fonds sont bloqués en séquestre.')},1800)},
+ start:()=>{const j=J();j.st='encours';j.rel=j.dep;render();toast(j.remote?'Chantier démarré. Envoyez les photos à la fin de chaque étape.':'Acompte versé à l\'artisan.')},
+ finish:()=>{J().st='termine';render();toast('Le client est notifié par SMS pour valider.')},
+ approve:()=>{const j=J();j.st='valide';j.rel=j.net;render();toast('Solde libéré. Merci de noter l\'artisan.')},
+ relstage:()=>{const j=J(),s=j.stages[cstage(j)];s.st='paye';j.rel+=s.amt;if(cstage(j)<0)j.st='valide';render();toast(j.st==='valide'?'Dernière étape payée. Merci de noter l\'artisan.':'Étape payée à l\'artisan.')},
+ inspok:v=>{const [j,s]=stageOf(v);s.st='inspecte';s.note='Inspection du '+today()+' : travaux conformes.';render();toast('Rapport envoyé au client par e-mail et WhatsApp.')},
+ inspko:v=>{const [j,s]=stageOf(v);s.st='attente';s.photo=0;s.note='Inspection du '+today()+' : reprise demandée avant paiement.';render();toast('L\'artisan doit corriger puis renvoyer des photos.')},
+ dispute:()=>{J().st='litige';render();toast('Litige ouvert. Les fonds restants sont bloqués.')},
+ star:(v,b)=>{S.draft[b.dataset.k]=+v;render()},
+ rate:()=>{const d=S.draft;if(!d.q||!d.p||!d.r)return toast('Notez les trois critères.');const j=J(),p=pro(j.pid),s=Math.round((d.q+d.p+d.r)/3*10)/10;p.r.unshift({a:j.remote?'Vous ('+j.from+')':'Vous',s,x:d.c.trim()||'Aucun commentaire.'});p.j++;j.rated=s;render();toast('Avis publié.')},
+ withdraw:()=>{const rel=S.jobs.reduce((a,j)=>a+j.rel,0),bal=rel-S.wd;S.wd=rel;render();toast(Math.round(bal).toLocaleString('fr-FR')+' FCFA envoyés vers votre Mobile Money (démo).')},
+ boost:()=>{const p=pro(1);p.b=p.b?0:1;render();toast(p.b?'Abonnement Pro activé.':'Abonnement Pro arrêté.')},
+ refund:v=>{const j=S.jobs.find(x=>x.id===+v);j.st='rembourse';render();toast('Client remboursé du montant restant.')},
+ release:v=>{const j=S.jobs.find(x=>x.id===+v);j.st='valide';j.rel=j.net;if(j.remote)j.stages.forEach(s=>s.st='paye');render();toast('Solde versé à l\'artisan.')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)A[b.dataset.act](b.dataset.v,b)});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){S.q=t.value;document.getElementById('list').innerHTML=list();save()}
+ else if(t.id==='amt')document.getElementById('brk').innerHTML=brk(+t.value);
+ else if(t.id==='cm')S.draft.c=t.value;
+ else if(['com','fee','dfee'].includes(t.id)){S.set[t.id]=+t.value;const l=t.previousElementSibling;l.textContent=l.dataset.l+' : '+t.value+' %';document.getElementById('flow').innerHTML=flow();save()}
+ else if(['ins','bst','usd','pn','pa','pdn','pda','urg','vis'].includes(t.id)){const v=Math.max(0,+t.value||0);({urg:()=>S.set.urgent=v,vis:()=>S.set.visit=v,ins:()=>S.set.insp=v,bst:()=>S.set.boost=v,usd:()=>S.set.usd=v||1,pn:()=>S.proj.n=v,pa:()=>S.proj.avg=v,pdn:()=>S.proj.dn=v,pda:()=>S.proj.davg=v})[t.id]();save()}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='city'){S.city=t.value;render()}
+ else if(t.id==='cur'){S.cur=t.value;render()}
+ else if(t.id==='pf'&&t.files&&t.files[0]){const j=J(),i=cstage(j),s=j.stages[i];try{PH[j.id+'-'+i]=URL.createObjectURL(t.files[0])}catch(err){}s.st='preuve';s.photo=1;s.note='';render();toast('Photos envoyées. Un inspecteur passe sous 48 h.')}
+ else if(['com','fee','dfee','ins','bst','usd','pn','pa','pdn','pda','urg','vis'].includes(t.id))render()});
+render();
+}
+</script>
+</body>
+</html>

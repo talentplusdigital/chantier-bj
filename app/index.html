@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chantier.bj · Espace pilote</title>
+<meta name="description" content="Artisans vérifiés au Bénin : publiez une demande, recevez des devis, choisissez votre artisan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a3401d'/%3E%3Cpath d='M14 44h36M20 44V28l12-9 12 9v16' stroke='%23f5c400' stroke-width='6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe9,#120d0a);--card:light-dark(#ffffff,#1e1612);--ink:light-dark(#1f1915,#f4ece5);--mut:light-dark(#62574f,#b4a69b);--line:light-dark(#e6dcd3,#33271f);--clay:#a3401d;--clayd:#7d2f14;--hv:#f5c400;--ok:light-dark(#1d7a46,#4cc082);--warn:light-dark(#b45309,#f59e0b);--bad:light-dark(#b91c1c,#f87171)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--clay)}
+.shell{max-width:620px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+header{background:var(--clay);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header a{color:#fff;text-decoration:none;font-weight:800;font-size:21px}header a i{font-style:normal;color:var(--hv)}
+.chiprole{font-size:12px;font-weight:700;background:rgba(0,0,0,.25);border-radius:999px;padding:4px 10px}
+main{flex:1;padding:18px 16px 28px}
+h1{font-size:26px;line-height:1.12;margin:4px 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.m{white-space:nowrap;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hv);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:14px;padding:12px;font-weight:700;font-size:16px;cursor:pointer;background:var(--clay);color:#fff;min-height:50px;margin-top:14px;text-decoration:none;text-align:center}
+.btn.y{background:var(--hv);color:#1f1915}.btn.g{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}.btn.r{background:none;color:var(--bad);border:1.5px solid currentColor}
+.btn[disabled]{opacity:.55;cursor:wait}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.card{display:block;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--card);color:var(--ink);text-decoration:none}
+a.card:hover{border-color:var(--clay)}
+.pro{display:flex;gap:12px}
+.av{flex:none;width:56px;height:56px;border-radius:14px;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.lg{width:76px;height:76px;font-size:26px;border-radius:18px}
+.rowx{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--mut)}
+.tag.ok{color:var(--ok)}.tag.y{background:var(--hv);color:#1f1915}.tag.r{background:var(--ink);color:var(--card)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;background:#6b5f57}
+.p-open{background:var(--warn)}.p-assigned{background:var(--clay)}.p-done{background:var(--ok)}.p-cancelled{background:#57534e}.p-pending{background:var(--warn)}.p-verified{background:var(--ok)}.p-rejected{background:var(--bad)}.p-sent{background:#6b5f57}.p-accepted{background:var(--ok)}.p-declined{background:#57534e}
+.star{color:var(--hv)}
+.note{font-size:14px;color:var(--mut);background:var(--bg);border-left:3px solid var(--hv);padding:10px 12px;border-radius:6px;margin:12px 0}
+.note.ok{border-color:var(--ok)}.note.bad{border-color:var(--bad)}
+.box{background:var(--bg);border-radius:14px;padding:14px;margin:12px 0}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.gal div{position:relative}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.gal button{position:absolute;top:4px;right:4px;border:0;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 7px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats div{background:var(--bg);border-radius:12px;padding:10px 12px}.stats b{display:block;font-size:22px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:8px 0 14px}.tabs button{flex:1;border:0;background:none;padding:12px 6px;font-weight:700;color:var(--mut);cursor:pointer;min-height:46px}.tabs button.on{color:var(--clay);box-shadow:inset 0 -3px 0 var(--clay)}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.who label,.check{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600;background:var(--card)}
+.check{border:0;padding:0;margin-top:12px;font-weight:500;background:none}
+.who input,.check input{width:20px;height:20px;accent-color:var(--clay);flex:none;margin:0}
+.who label:has(input:checked){border-color:var(--clay);box-shadow:inset 0 0 0 1.5px var(--clay)}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+.rate input{position:absolute;opacity:0;pointer-events:none}
+.rate label{margin:0;font-size:30px;color:var(--line);cursor:pointer;line-height:1;padding:4px 2px}
+.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:var(--hv)}
+.rate input:focus-visible+label{outline:3px solid var(--hv)}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card);position:sticky;bottom:0}
+nav a{flex:1;text-align:center;padding:12px 4px;font-weight:700;font-size:14px;color:var(--mut);text-decoration:none;min-height:52px;display:grid;place-items:center}
+nav a.on{color:var(--clay);box-shadow:inset 0 3px 0 var(--clay)}
+.empty{text-align:center;padding:36px 10px;color:var(--mut)}
+.spin{width:36px;height:36px;border:4px solid var(--line);border-top-color:var(--clay);border-radius:50%;margin:40px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;max-width:min(92vw,460px);z-index:20;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.foot{text-align:center;font-size:13px;color:var(--mut);padding:10px 0 0}
+</style>
+</head>
+<body>
+<div class="shell"><div id="app"><div class="spin"></div></div></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+{
+// ===== Configuration =====
+const SB_URL='https://zgkzjsjzellblniaoasa.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpna3pqc2p6ZWxsYmxuaWFvYXNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MTQ2ODcsImV4cCI6MjExMzM5MDY4N30.MIH07pNKq02AynjiE0iA0v0sGwJLDFEdl-Qu6a9OzyY';
+const SUPPORT_WA=''; // numéro WhatsApp du support, chiffres seulement, ex. 2290197000000
+const TR={maconnerie:'Maçonnerie',soudure:'Soudure',menuiserie:'Menuiserie'};
+const CITIES=['Cotonou','Abomey-Calavi','Porto-Novo','Parakou','Bohicon','Ouidah','Sèmè-Podji','Autre'];
+const JST={open:'Ouverte aux devis',assigned:'Artisan choisi',done:'Terminé',cancelled:'Annulée'};
+const QST={sent:'En attente du client',accepted:'Accepté',declined:'Non retenu'};
+const AST={pending:'En vérification',verified:'Vérifié',rejected:'Refusé'};
+
+const app=document.getElementById('app');
+if(!window.supabase){app.innerHTML='<main><h1>Connexion impossible</h1><p>Vérifiez votre connexion internet puis rechargez la page.</p></main>';throw new Error('supabase-js not loaded')}
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+let S={user:null,profile:null,artisan:null,filt:{trade:'',city:''},authTab:'login',adminTab:'pending',confirmQ:null,after:null};
+
+// ===== Helpers =====
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||n===''?'':'<span class="m">'+Math.round(n).toLocaleString('fr-FR')+' FCFA</span>';
+const fdate=d=>d?new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}):'';
+const pubImg=p=>SB_URL+'/storage/v1/object/public/portfolio/'+String(p).split('/').map(encodeURIComponent).join('/');
+const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const role=()=>S.profile?S.profile.role:'guest';
+const uid=()=>S.user&&S.user.id;
+function normPhone(v){const raw=String(v||'').trim();let d=raw.replace(/\D/g,'');const intl=raw.startsWith('+')||d.startsWith('00');if(d.startsWith('00'))d=d.slice(2);
+ if(intl)return d.length>=8&&d.length<=15?d:'';
+ if(d.length===10&&d.startsWith('01'))return '229'+d;if(d.length===8)return '22901'+d;if(d.length===13&&d.startsWith('229'))return d;return ''}
+const PHONE_HELP='Numéro invalide. Au Bénin : 10 chiffres commençant par 01. À l\'étranger : ajoutez l\'indicatif, par exemple +1 pour les États-Unis ou +33 pour la France.';
+const phoneEmail=d=>d+'@tel.chantier.bj';
+function prettyPhone(p){const d=String(p||'').replace(/\D/g,'');if(d.startsWith('229')&&d.length===13)return '+229 '+d.slice(3).replace(/(\d{2})(?=\d)/g,'$1 ');return d?'+'+d:''}
+const stars=(avg,n)=>n?`<span class="star">★</span> <b>${Number(avg).toFixed(1)}</b> <span class="mut">(${n} avis)</span>`:'<span class="tag y">Nouveau</span>';
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',4200)}
+function niceErr(e){const m=(e&&(e.message||e.error_description))||String(e);
+ if(/Invalid login credentials/i.test(m))return 'Numéro ou mot de passe incorrect.';
+ if(/already registered|already been registered|User already/i.test(m))return 'Un compte existe déjà avec ce numéro. Connectez-vous.';
+ if(/Email not confirmed/i.test(m))return 'Compte pas encore activé. Contactez l\'équipe Chantier.bj.';
+ if(/Password should be at least|weak/i.test(m))return 'Mot de passe trop faible : 8 caractères minimum.';
+ if(/Failed to fetch|NetworkError|network/i.test(m))return 'Connexion impossible. Vérifiez votre internet et réessayez.';
+ if(/row-level security|permission denied/i.test(m))return 'Action non autorisée.';
+ return m}
+const fail=e=>{console.error(e);toast(niceErr(e))};
+const waLink=p=>'https://wa.me/'+String(p||'').replace(/\D/g,'');
+async function shrink(file,max=1600){if(!/^image\/(jpeg|png|webp)$/.test(file.type))return file;try{const bmp=await createImageBitmap(file);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return blob?new File([blob],'photo.jpg',{type:'image/jpeg'}):file}catch(e){return file}}
+const cityOpts=sel=>CITIES.map(c=>`<option ${sel===c?'selected':''}>${c}</option>`).join('');
+const tradeOpts=sel=>Object.entries(TR).map(([k,v])=>`<option value="${k}" ${sel===k?'selected':''}>${v}</option>`).join('');
+const support=()=>SUPPORT_WA?`<a href="${waLink(SUPPORT_WA)}" target="_blank" rel="noopener">WhatsApp ${prettyPhone(SUPPORT_WA)}</a>`:'l\'équipe Chantier.bj';
+
+async function loadMe(){const {data:{session}}=await sb.auth.getSession();S.user=session?session.user:null;S.profile=null;S.artisan=null;
+ if(S.user){const {data:p}=await sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle();S.profile=p;
+  if(p&&p.role==='artisan'){const {data:a}=await sb.from('artisans').select('*').eq('id',S.user.id).maybeSingle();S.artisan=a}}}
+
+// ===== Views =====
+function need(r,next){if(!S.user){S.after=next||location.hash;return {redirect:'#connexion'}}if(r&&!r.includes(role()))return {html:`<h1>Accès réservé</h1><p class="mut">Cette page n'est pas disponible pour votre type de compte.</p><a class="btn g" href="#">Retour à l'accueil</a>`};return null}
+
+function artisanCard(a){const img=a.portfolio&&a.portfolio[0];return `<a class="card pro" href="#artisan/${a.id}"><div class="av">${img?`<img src="${pubImg(img)}" alt="" loading="lazy">`:esc(ini(a.display_name))}</div><div style="flex:1"><div class="rowx between"><b>${esc(a.display_name)}</b><span class="tag ok">✓ Vérifié</span></div><div class="mut">${TR[a.trade]} · ${esc(a.city)}${a.quartier?' · '+esc(a.quartier):''}${a.years_exp!=null?` · ${a.years_exp} ans d'expérience`:''}</div><div class="rowx" style="margin-top:4px">${stars(a.rating_avg,a.rating_count)}${a.jobs_done?`<span class="mut">· ${a.jobs_done} chantier${a.jobs_done>1?'s':''}</span>`:''}</div>${a.price_from?`<div style="font-size:14px;margin-top:3px">dès <b>${fmt(a.price_from)}</b> / ${esc(a.price_unit||'jour')}</div>`:''}</div></a>`}
+
+async function vArtisans(){const f=S.filt;let q=sb.from('artisans').select('id,display_name,trade,city,quartier,years_exp,price_from,price_unit,portfolio,rating_avg,rating_count,jobs_done').eq('status','verified').order('rating_avg',{ascending:false}).order('jobs_done',{ascending:false}).limit(100);
+ if(f.trade)q=q.eq('trade',f.trade);if(f.city)q=q.eq('city',f.city);const {data,error}=await q;if(error)throw error;
+ return `<h1>Artisans vérifiés</h1>${role()==='artisan'?'':`<a class="btn y" href="#nouvelle" style="margin-top:0">Publier une demande gratuite</a><p class="mut" style="margin-top:8px">Décrivez vos travaux : les artisans vérifiés de votre ville vous envoient jusqu'à 5 devis.</p>`}
+<div class="chips">${['',...Object.keys(TR)].map(k=>`<button class="chip ${f.trade===k?'on':''}" data-act="ftrade" data-v="${k}">${k?TR[k]:'Tous'}</button>`).join('')}</div>
+<select id="fcity" aria-label="Ville"><option value="">Toutes les villes</option>${cityOpts(f.city)}</select><div style="margin-top:12px">${data.length?data.map(artisanCard).join(''):`<div class="empty">Aucun artisan vérifié ${f.trade||f.city?'pour ce filtre ':''}pour l'instant.<br>Le pilote démarre : publiez votre demande et les artisans seront prévenus.</div>`}</div>`}
+
+async function vArtisan(id){const [{data:a,error},{data:revs}]=await Promise.all([sb.from('artisans').select('*').eq('id',id).maybeSingle(),sb.from('reviews').select('quality,punctuality,budget,comment,client_name,created_at').eq('artisan_id',id).order('created_at',{ascending:false}).limit(50)]);
+ if(error)throw error;if(!a)return '<h1>Artisan introuvable</h1><p class="mut">Ce profil n\'existe pas ou n\'est pas encore vérifié.</p><a class="btn g" href="#artisans">Voir les artisans</a>';
+ const img=a.portfolio&&a.portfolio[0];
+ return `<a href="#artisans">← Artisans</a><div class="rowx" style="gap:14px;margin-top:12px"><div class="av lg">${img?`<img src="${pubImg(img)}" alt="">`:esc(ini(a.display_name))}</div><div><h1 style="margin:0">${esc(a.display_name)}</h1><div class="mut">${TR[a.trade]} · ${esc(a.city)}${a.quartier?' · '+esc(a.quartier):''}</div></div></div>
+<div class="rowx" style="margin:12px 0">${stars(a.rating_avg,a.rating_count)}${a.jobs_done?`<span class="mut">· ${a.jobs_done} chantier${a.jobs_done>1?'s':''} terminés</span>`:''}${a.years_exp!=null?`<span class="mut">· ${a.years_exp} ans d'expérience</span>`:''}${a.status==='verified'?'<span class="tag ok">✓ Identité vérifiée</span>':`<span class="pill p-${a.status}">${AST[a.status]}</span>`}</div>
+${a.bio?`<p style="white-space:pre-line">${esc(a.bio)}</p>`:''}${a.price_from?`<p>Tarif indicatif : dès <b>${fmt(a.price_from)}</b> / ${esc(a.price_unit||'jour')}</p>`:''}
+${a.portfolio&&a.portfolio.length?`<h2>Réalisations</h2><div class="gal">${a.portfolio.map(p=>`<div><a href="${pubImg(p)}" target="_blank" rel="noopener"><img src="${pubImg(p)}" alt="Réalisation de ${esc(a.display_name)}" loading="lazy"></a></div>`).join('')}</div>`:''}
+${['client','guest'].includes(role())&&a.status==='verified'?`<a class="btn" href="#nouvelle/${a.id}">Demander un devis à ${esc(a.display_name.split(' ')[0])}</a><p class="mut" style="margin-top:8px">Son numéro vous est communiqué dès que vous acceptez son devis.</p>`:''}
+<h2>Avis clients</h2>${revs&&revs.length?revs.map(r=>`<div class="box"><div class="rowx between"><b>${esc(r.client_name||'Client')}</b><span><span class="star">★</span> ${((r.quality+r.punctuality+r.budget)/3).toFixed(1)}</span></div><div class="mut">Qualité ${r.quality}/5 · Ponctualité ${r.punctuality}/5 · Respect du devis ${r.budget}/5 · ${fdate(r.created_at)}</div>${r.comment?`<p style="margin:6px 0 0">${esc(r.comment)}</p>`:''}</div>`).join(''):'<p class="mut">Pas encore d\'avis. Les avis viennent uniquement de chantiers terminés via Chantier.bj.</p>'}`}
+
+function vLogin(p){if(S.user)return {redirect:'#'};if(p&&p.startsWith('inscription'))S.authTab='signup';const art=p==='inscription-artisan';
+ const t=S.authTab;return `<h1>${t==='login'?'Connexion':'Créer un compte'}</h1><div class="tabs"><button data-act="authtab" data-v="login" class="${t==='login'?'on':''}">Se connecter</button><button data-act="authtab" data-v="signup" class="${t==='signup'?'on':''}">Créer un compte</button></div>
+${t==='login'?`<form data-form="login" novalidate><label for="l-ph">Numéro de téléphone</label><input id="l-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01 XX XX XX XX ou +1 …" required>
+<label for="l-pw">Mot de passe</label><input id="l-pw" type="password" autocomplete="current-password" required><button class="btn" type="submit">Se connecter</button></form><p class="mut" style="margin-top:14px">Mot de passe oublié ? Contactez ${support()} : nous vous donnerons un mot de passe temporaire.</p>`
+:`<form data-form="signup" novalidate><fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px;margin:4px 0 6px">Je suis</legend><div class="who"><label><input type="radio" name="s-role" value="client" ${art?'':'checked'}> Client</label><label><input type="radio" name="s-role" value="artisan" ${art?'checked':''}> Artisan</label></div></fieldset>
+<label for="s-name">Nom complet</label><input id="s-name" autocomplete="name" required>
+<label for="s-ph">Numéro de téléphone (WhatsApp de préférence)</label><input id="s-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01 XX XX XX XX · ou +1 …, +33 …" required><p class="mut" style="margin:5px 0 0">Vous vivez hors du Bénin ? Commencez par l'indicatif de votre pays : +1 (États-Unis, Canada), +33 (France)…</p>
+<label for="s-pw">Mot de passe (8 caractères minimum)</label><input id="s-pw" type="password" autocomplete="new-password" minlength="8" required>
+<div class="row2"><div><label for="s-city">Ville du chantier ou de l'atelier</label><select id="s-city">${cityOpts('Cotonou')}</select></div><div><label for="s-country">Pays où vous vivez</label><input id="s-country" value="Bénin" autocomplete="country-name"></div></div>
+<label class="check"><input id="s-ok" type="checkbox"> J'accepte que mon numéro soit partagé avec l'autre partie uniquement après acceptation d'un devis.</label>
+<button class="btn" type="submit">Créer mon compte</button></form><p class="mut" style="margin-top:12px">Vous vous connecterez ensuite avec ce numéro et ce mot de passe. Aucun SMS n'est envoyé.</p>`}`}
+
+async function vNew(target){const g=need(['client'],'#nouvelle'+(target?'/'+target:''));if(g)return g;let a=null;
+ if(target){const {data}=await sb.from('artisans').select('id,display_name,trade,city').eq('id',target).eq('status','verified').maybeSingle();a=data}
+ return `<a href="${a?'#artisan/'+a.id:'#artisans'}">← Retour</a><h1 style="margin-top:10px">${a?'Demander un devis à '+esc(a.display_name):'Publier une demande'}</h1><p class="mut">${a?'Seul cet artisan verra votre demande.':'Gratuit. Les artisans vérifiés de ce métier et de cette ville verront votre demande et vous enverront jusqu\'à 5 devis.'}</p>
+<form data-form="newjob" data-target="${a?a.id:''}" novalidate><label for="j-trade">Métier</label><select id="j-trade" ${a?'disabled':''}>${tradeOpts(a?a.trade:'maconnerie')}</select>
+<label for="j-title">Votre besoin en une phrase</label><input id="j-title" maxlength="120" placeholder="ex. Portail coulissant de 4 m" required>
+<label for="j-desc">Détails</label><textarea id="j-desc" maxlength="3000" placeholder="Dimensions, matériaux souhaités, état du chantier, accès…" required></textarea>
+<div class="row2"><div><label for="j-city">Ville</label><select id="j-city">${cityOpts(a?a.city:(S.profile.city||'Cotonou'))}</select></div><div><label for="j-q">Quartier</label><input id="j-q" maxlength="80" placeholder="ex. Fidjrossè"></div></div>
+<div class="row2"><div><label for="j-date">Pour quand ?</label><input id="j-date" type="date"></div><div><label for="j-budget">Budget indicatif (FCFA)</label><input id="j-budget" type="number" inputmode="numeric" min="0" step="5000" placeholder="facultatif"></div></div>
+<label class="check"><input id="j-remote" type="checkbox" ${S.profile.country&&!/b[ée]nin/i.test(S.profile.country)?'checked':''}> Je vis à l'étranger : je suivrai le chantier à distance</label>
+<button class="btn y" type="submit">Publier la demande</button></form><p class="mut" style="margin-top:10px">Votre numéro reste masqué jusqu'à ce que vous acceptiez un devis.</p>`}
+
+function jobCard(j,href,extra){return `<a class="card" href="${href}"><div class="rowx between"><b>${esc(j.title)}</b><span class="pill p-${j.status}">${JST[j.status]}</span></div><div class="mut">${TR[j.trade]} · ${esc(j.city)}${j.quartier?' · '+esc(j.quartier):''}${j.wanted_date?' · pour le '+fdate(j.wanted_date):''}${j.remote?' · <span class="tag r">Client à l\'étranger</span>':''}</div>${extra||''}</a>`}
+
+async function vDemandes(){const g=need(['client']);if(g)return g;const {data,error}=await sb.from('jobs').select('*,quotes!quotes_job_id_fkey(count)').eq('client_id',uid()).order('created_at',{ascending:false});if(error)throw error;
+ return `<h1>Mes demandes</h1><a class="btn y" href="#nouvelle" style="margin-top:0">Publier une nouvelle demande</a><div style="margin-top:14px">${data.length?data.map(j=>{const n=j.quotes&&j.quotes[0]?j.quotes[0].count:0;return jobCard(j,'#demande/'+j.id,`<div style="margin-top:4px">${j.status==='open'?(n?`<b>${n} devis reçu${n>1?'s':''}</b> · à comparer`:'<span class="mut">Aucun devis pour l\'instant</span>'):''}</div>`)}).join(''):'<div class="empty">Vous n\'avez publié aucune demande.</div>'}</div>`}
+
+function contactBox(c,who){if(!c)return '<p class="mut">Coordonnées indisponibles.</p>';return `<div class="box"><b>${esc(c.name)}</b>${c.phone?`<div class="rowx" style="margin-top:6px"><a class="btn" style="margin:0;flex:1" href="tel:${esc(c.phone)}">Appeler ${prettyPhone(c.phone)}</a><a class="btn g" style="margin:0;flex:1" href="${waLink(c.phone)}" target="_blank" rel="noopener">WhatsApp</a></div>`:''}${c.email?`<div class="mut" style="margin-top:6px">${esc(c.email)}</div>`:''}<p class="mut" style="margin:8px 0 0">Pendant le pilote, le paiement se règle directement entre vous et ${who}. Notez le prix convenu par écrit (WhatsApp).</p></div>`}
+function rateInput(name,label){return `<label>${label}</label><div class="rate" role="radiogroup" aria-label="${label}">${[5,4,3,2,1].map(v=>`<input type="radio" name="${name}" id="${name}${v}" value="${v}"><label for="${name}${v}" title="${v}/5">★</label>`).join('')}</div>`}
+
+async function vDemande(id){const g=need(['client','admin']);if(g)return g;
+ const {data:j,error}=await sb.from('jobs').select('*').eq('id',id).maybeSingle();if(error)throw error;if(!j)return '<h1>Demande introuvable</h1><a class="btn g" href="#demandes">Mes demandes</a>';
+ const mine=j.client_id===uid();
+ const {data:qs,error:e2}=await sb.from('quotes').select('*,artisans(id,display_name,city,rating_avg,rating_count,jobs_done,portfolio)').eq('job_id',id).order('price');if(e2)throw e2;
+ let h=`<a href="${mine?'#demandes':'#admin-jobs'}">← ${mine?'Mes demandes':'Toutes les demandes'}</a><div class="rowx" style="margin-top:10px"><span class="pill p-${j.status}">${JST[j.status]}</span>${j.remote?'<span class="tag r">Suivi à distance</span>':''}</div><h1 style="margin-top:8px">${esc(j.title)}</h1><div class="mut">${TR[j.trade]} · ${esc(j.city)}${j.quartier?' · '+esc(j.quartier):''}${j.wanted_date?' · pour le '+fdate(j.wanted_date):''} · publiée le ${fdate(j.created_at)}</div><p style="white-space:pre-line;margin-top:10px">${esc(j.description)}</p>${j.budget?`<p class="mut">Budget indicatif : ${fmt(j.budget)}</p>`:''}`;
+ if(j.status==='open'){const min=qs.length?Math.min(...qs.map(q=>q.price)):0;
+  h+=`<h2>Devis reçus (${qs.length}/5)</h2>`+(qs.length?qs.map(q=>{const a=q.artisans||{};const c=S.confirmQ===q.id;return `<div class="card"><div class="pro"><div class="av">${a.portfolio&&a.portfolio[0]?`<img src="${pubImg(a.portfolio[0])}" alt="">`:esc(ini(a.display_name))}</div><div style="flex:1"><div class="rowx"><a href="#artisan/${a.id}"><b>${esc(a.display_name)}</b></a>${q.price===min&&qs.length>1?'<span class="tag y">Moins cher</span>':''}</div><div class="rowx">${stars(a.rating_avg,a.rating_count)}${a.jobs_done?`<span class="mut">· ${a.jobs_done} chantiers</span>`:''}</div></div></div>
+<div class="rowx between" style="margin-top:10px"><b style="font-size:20px">${fmt(q.price)}</b><span class="mut">${q.days} jour${q.days>1?'s':''} · ${q.materials?'matériaux compris':'hors matériaux'}</span></div>${q.message?`<p style="margin:6px 0 0;white-space:pre-line">${esc(q.message)}</p>`:''}
+${mine?`<button class="btn ${c?'y':''}" data-act="accept" data-v="${q.id}">${c?'Confirmer : choisir '+esc((a.display_name||'').split(' ')[0]):'Choisir ce devis'}</button>${c?'<p class="mut" style="margin-top:6px">Les autres devis seront refusés et vous recevrez son numéro.</p>':''}`:''}</div>`}).join(''):`<div class="empty">Les artisans vérifiés en ${TR[j.trade].toLowerCase()} à ${esc(j.city)} peuvent voir votre demande. Revenez bientôt.</div>`);
+  if(mine)h+=`<button class="btn r" data-act="canceljob" data-v="${j.id}">Annuler la demande</button>`}
+ else if(j.status==='assigned'||j.status==='done'){const q=qs.find(x=>x.id===j.accepted_quote);const a=q&&q.artisans||{};
+  h+=`<h2>Artisan choisi</h2>${q?`<div class="card"><a href="#artisan/${a.id}"><b>${esc(a.display_name)}</b></a><div class="rowx between" style="margin-top:6px"><b>${fmt(q.price)}</b><span class="mut">${q.days} jours · ${q.materials?'matériaux compris':'hors matériaux'}</span></div></div>`:''}`;
+  if(mine){const {data:c}=await sb.rpc('job_contact',{p_job:j.id});h+=contactBox(c&&c[0],'l\'artisan');
+   if(j.status==='assigned'){h+=j.client_done?'<p class="note">Vous avez confirmé la fin du chantier. En attente de la confirmation de l\'artisan.</p>':`<button class="btn" data-act="done" data-v="${j.id}">Le chantier est terminé</button><p class="mut" style="margin-top:6px">Quand vous et l'artisan aurez confirmé, vous pourrez laisser un avis.</p>`}
+   else{const {data:rv}=await sb.from('reviews').select('id').eq('job_id',j.id).maybeSingle();
+    h+=rv?'<p class="note ok">Merci, votre avis est publié sur le profil de l\'artisan.</p>':`<h2>Notez l'artisan</h2><form data-form="review" data-job="${j.id}" novalidate>${rateInput('r-q','Qualité du travail')}${rateInput('r-p','Ponctualité')}${rateInput('r-b','Respect du devis')}<label for="r-c">Commentaire</label><textarea id="r-c" maxlength="1500" placeholder="Qu'avez-vous apprécié ? Que faudrait-il améliorer ?"></textarea><button class="btn" type="submit">Publier mon avis</button></form>`}}}
+ else h+='<p class="note">Cette demande a été annulée.</p>';
+ return h}
+
+async function vOffres(){const g=need(['artisan']);if(g)return g;const a=S.artisan;
+ if(!a)return `<h1>Bienvenue !</h1><p>Pour recevoir des demandes, complétez votre profil : métier, ville, photos de vos réalisations et pièce d'identité.</p><a class="btn y" href="#profil">Compléter mon profil</a>`;
+ if(a.status==='pending')return `<h1>Profil en vérification</h1><p>Merci ! L'équipe Chantier.bj vérifie votre identité et vos réalisations. Vous verrez les demandes de clients dès que votre profil sera validé.</p>${!a.id_doc_path||!a.portfolio.length?`<p class="note">Il manque encore ${!a.id_doc_path?'votre pièce d\'identité':''}${!a.id_doc_path&&!a.portfolio.length?' et ':''}${!a.portfolio.length?'des photos de vos réalisations':''}.</p>`:''}<a class="btn g" href="#profil">Voir mon profil</a>`;
+ if(a.status==='rejected')return `<h1>Profil non validé</h1>${a.admin_note?`<p class="note bad">${esc(a.admin_note)}</p>`:''}<p>Corrigez votre profil puis contactez ${support()}.</p><a class="btn g" href="#profil">Modifier mon profil</a>`;
+ const [{data:jobs,error},{data:mq}]=await Promise.all([sb.from('jobs').select('*').eq('status','open').order('created_at',{ascending:false}).limit(100),sb.from('quotes').select('job_id').eq('artisan_id',uid())]);if(error)throw error;
+ const done=new Set((mq||[]).map(q=>q.job_id));
+ return `<h1>Demandes en ${TR[a.trade].toLowerCase()}</h1><p class="mut">Demandes ouvertes de clients dans votre métier. Envoyez votre meilleur devis : 5 devis maximum par demande.</p>${jobs.length?jobs.map(j=>jobCard(j,'#offre/'+j.id,`<div style="margin-top:4px">${j.budget?'Budget '+fmt(j.budget):'<span class="mut">Budget non précisé</span>'}${done.has(j.id)?' · <span class="tag ok">Devis envoyé</span>':''}${j.target_artisan?' · <span class="tag y">Pour vous</span>':''}</div>`)).join(''):'<div class="empty">Aucune demande ouverte pour l\'instant. Vous serez prévenu dès qu\'un client publie.</div>'}`}
+
+async function vOffre(id){const g=need(['artisan']);if(g)return g;
+ const [{data:j,error},{data:q}]=await Promise.all([sb.from('jobs').select('*').eq('id',id).maybeSingle(),sb.from('quotes').select('*').eq('job_id',id).eq('artisan_id',uid()).maybeSingle()]);if(error)throw error;
+ if(!j)return '<h1>Demande introuvable</h1><p class="mut">Elle a peut-être été attribuée ou annulée.</p><a class="btn g" href="#offres">Demandes</a>';
+ let h=`<a href="#offres">← Demandes</a><div class="rowx" style="margin-top:10px"><span class="pill p-${j.status}">${JST[j.status]}</span>${j.remote?'<span class="tag r">Client à l\'étranger</span>':''}</div><h1 style="margin-top:8px">${esc(j.title)}</h1><div class="mut">${TR[j.trade]} · ${esc(j.city)}${j.quartier?' · '+esc(j.quartier):''}${j.wanted_date?' · pour le '+fdate(j.wanted_date):''}</div><p style="white-space:pre-line;margin-top:10px">${esc(j.description)}</p>${j.budget?`<p class="mut">Budget indicatif : ${fmt(j.budget)}</p>`:''}`;
+ if(!q){if(j.status==='open')h+=`<h2>Envoyer un devis</h2><form data-form="quote" data-job="${j.id}" novalidate><div class="row2"><div><label for="q-p">Prix total (FCFA)</label><input id="q-p" type="number" inputmode="numeric" min="1000" step="1000" required></div><div><label for="q-d">Durée (jours)</label><input id="q-d" type="number" inputmode="numeric" min="1" max="365" required></div></div><label class="check"><input id="q-m" type="checkbox" checked> Matériaux compris dans le prix</label><label for="q-msg">Message au client</label><textarea id="q-msg" maxlength="1500" placeholder="Ce que comprend votre prix, vos disponibilités…"></textarea><p class="mut" style="margin:6px 0 0">Pas de numéro de téléphone : il est partagé automatiquement si le client accepte votre devis.</p><button class="btn" type="submit">Envoyer le devis</button></form>`;return h}
+ h+=`<h2>Votre devis</h2><div class="card"><div class="rowx between"><b style="font-size:20px">${fmt(q.price)}</b><span class="pill p-${q.status}">${QST[q.status]}</span></div><div class="mut">${q.days} jours · ${q.materials?'matériaux compris':'hors matériaux'} · envoyé le ${fdate(q.created_at)}</div>${q.message?`<p style="margin:6px 0 0;white-space:pre-line">${esc(q.message)}</p>`:''}</div>`;
+ if(q.status==='accepted'){const {data:c}=await sb.rpc('job_contact',{p_job:j.id});h+=`<h2>Le client vous a choisi</h2>`+contactBox(c&&c[0],'le client');
+  if(j.status==='assigned')h+=j.artisan_done?'<p class="note">Vous avez confirmé la fin du chantier. En attente de la confirmation du client.</p>':`<button class="btn" data-act="done" data-v="${j.id}">J'ai terminé le chantier</button>`;
+  else if(j.status==='done'){const {data:rv}=await sb.from('reviews').select('*').eq('job_id',j.id).maybeSingle();h+=rv?`<p class="note ok">Avis du client : <span class="star">★</span> ${((rv.quality+rv.punctuality+rv.budget)/3).toFixed(1)}${rv.comment?' · '+esc(rv.comment):''}</p>`:'<p class="note ok">Chantier terminé. Le client peut maintenant laisser un avis.</p>'}}
+ else if(q.status==='declined')h+='<p class="note">Le client a choisi un autre artisan pour ce chantier.</p>';
+ return h}
+
+async function vMesDevis(){const g=need(['artisan']);if(g)return g;const {data,error}=await sb.from('quotes').select('*,jobs!quotes_job_id_fkey(id,title,status,city,trade)').eq('artisan_id',uid()).order('created_at',{ascending:false});if(error)throw error;
+ return `<h1>Mes devis</h1>${data.length?data.map(q=>`<a class="card" href="#offre/${q.job_id}"><div class="rowx between"><b>${esc(q.jobs?q.jobs.title:'Demande')}</b><span class="pill p-${q.status}">${QST[q.status]}</span></div><div class="mut">${q.jobs?esc(q.jobs.city)+' · ':''}${fmt(q.price)} · ${q.days} jours · ${fdate(q.created_at)}</div></a>`).join(''):'<div class="empty">Vous n\'avez envoyé aucun devis.</div>'}`}
+
+async function vProfil(){const g=need(['artisan']);if(g)return g;const a=S.artisan,p=S.profile;
+ let idUrl='';if(a&&a.id_doc_path){const {data}=await sb.storage.from('id-docs').createSignedUrl(a.id_doc_path,600);idUrl=data&&data.signedUrl}
+ return `<h1>Mon profil artisan</h1>${a?`<p><span class="pill p-${a.status}">${AST[a.status]}</span> ${a.status==='verified'?'<a href="#artisan/'+a.id+'">Voir ma page publique</a>':''}</p>`:'<p class="mut">Remplissez ces informations, puis ajoutez vos photos et votre pièce d\'identité.</p>'}
+<form data-form="artisan" novalidate><label for="a-name">Nom affiché (vous ou votre atelier)</label><input id="a-name" maxlength="120" value="${esc(a?a.display_name:p.full_name)}" required>
+<div class="row2"><div><label for="a-trade">Métier</label><select id="a-trade">${tradeOpts(a?a.trade:'maconnerie')}</select></div><div><label for="a-years">Années d'expérience</label><input id="a-years" type="number" inputmode="numeric" min="0" max="70" value="${a&&a.years_exp!=null?a.years_exp:''}"></div></div>
+<div class="row2"><div><label for="a-city">Ville</label><select id="a-city">${cityOpts(a?a.city:(p.city||'Cotonou'))}</select></div><div><label for="a-q">Quartier</label><input id="a-q" maxlength="80" value="${esc(a?a.quartier||'':'')}"></div></div>
+<label for="a-bio">Présentation</label><textarea id="a-bio" maxlength="1500" placeholder="Vos spécialités, la taille de votre équipe, les chantiers que vous faites…">${esc(a?a.bio:'')}</textarea>
+<div class="row2"><div><label for="a-price">Tarif indicatif (FCFA)</label><input id="a-price" type="number" inputmode="numeric" min="0" step="500" value="${a&&a.price_from!=null?a.price_from:''}"></div><div><label for="a-unit">Par</label><input id="a-unit" maxlength="30" value="${esc(a?a.price_unit||'jour':'jour')}" placeholder="jour, m², porte…"></div></div>
+<button class="btn" type="submit">${a?'Enregistrer':'Enregistrer et continuer'}</button></form>
+${a?`<h2>Photos de vos réalisations (${a.portfolio.length}/8)</h2><p class="mut">Montrez vos meilleurs chantiers. Elles apparaissent sur votre page publique.</p><div class="gal">${a.portfolio.map(x=>`<div><img src="${pubImg(x)}" alt=""><button data-act="delphoto" data-v="${esc(x)}" aria-label="Supprimer la photo">Suppr.</button></div>`).join('')}</div>${a.portfolio.length<8?`<label class="btn g" for="up-port" style="margin-top:6px">Ajouter des photos</label><input id="up-port" type="file" accept="image/*" multiple hidden>`:''}
+<h2>Pièce d'identité</h2><p class="mut">CNI, passeport ou carte biométrique. Visible uniquement par l'équipe Chantier.bj, jamais par les clients.</p>${a.id_doc_path?`<p class="note ok">Pièce reçue${idUrl?` · <a href="${esc(idUrl)}" target="_blank" rel="noopener">voir</a>`:''}</p>`:''}<label class="btn g" for="up-id">${a.id_doc_path?'Remplacer la pièce':'Envoyer ma pièce d\'identité'}</label><input id="up-id" type="file" accept="image/*,application/pdf" hidden>`:''}
+<h2>Mon compte</h2><p class="mut">Connecté avec le ${prettyPhone(p.phone)}.</p><button class="btn g" data-act="logout">Se déconnecter</button>`}
+
+function vCompte(){const g=need(['client','admin']);if(g)return g;const p=S.profile;
+ return `<h1>Mon compte</h1><p class="mut">Connecté avec le ${prettyPhone(p.phone)}${role()==='admin'?' · administrateur':''}.</p><form data-form="profile" novalidate><label for="p-name">Nom complet</label><input id="p-name" maxlength="120" value="${esc(p.full_name)}">
+<div class="row2"><div><label for="p-city">Ville</label><select id="p-city">${cityOpts(p.city||'Cotonou')}</select></div><div><label for="p-country">Pays où vous vivez</label><input id="p-country" maxlength="80" value="${esc(p.country||'')}"></div></div>
+<label for="p-email">E-mail (facultatif)</label><input id="p-email" type="email" maxlength="200" value="${esc(p.email||'')}"><button class="btn" type="submit">Enregistrer</button></form><button class="btn g" data-act="logout">Se déconnecter</button>`}
+
+async function vAdmin(){const g=need(['admin']);if(g)return g;const t=S.adminTab;
+ const [{data:st,error},{data:arts,error:e2}]=await Promise.all([sb.rpc('admin_stats'),sb.from('artisans').select('*').eq('status',t).order('created_at',{ascending:t==='pending'}).limit(200)]);if(error)throw error;if(e2)throw e2;
+ const ids=arts.map(a=>a.id);const {data:profs}=ids.length?await sb.from('profiles').select('id,phone,full_name,created_at').in('id',ids):{data:[]};const P=Object.fromEntries((profs||[]).map(x=>[x.id,x]));
+ const urls={};await Promise.all(arts.filter(a=>a.id_doc_path).map(async a=>{const {data}=await sb.storage.from('id-docs').createSignedUrl(a.id_doc_path,900);if(data)urls[a.id]=data.signedUrl}));
+ return `<h1>Administration</h1><div class="stats"><div><b>${st.artisans_pending}</b><span class="mut">artisans à vérifier</span></div><div><b>${st.artisans_verified}</b><span class="mut">artisans vérifiés</span></div><div><b>${st.clients}</b><span class="mut">clients</span></div><div><b>${st.jobs_open}</b><span class="mut">demandes ouvertes</span></div><div><b>${st.jobs_assigned}</b><span class="mut">chantiers en cours</span></div><div><b>${st.jobs_done}</b><span class="mut">chantiers terminés</span></div><div><b>${st.quotes}</b><span class="mut">devis envoyés</span></div><div><b>${st.reviews}</b><span class="mut">avis publiés</span></div></div>
+<div class="tabs">${['pending','verified','rejected'].map(k=>`<button data-act="admintab" data-v="${k}" class="${t===k?'on':''}">${AST[k]}</button>`).join('')}</div>
+${arts.length?arts.map(a=>{const pr=P[a.id]||{};return `<div class="card"><div class="rowx between"><b>${esc(a.display_name)}</b><span class="pill p-${a.status}">${AST[a.status]}</span></div><div class="mut">${TR[a.trade]} · ${esc(a.city)}${a.quartier?' · '+esc(a.quartier):''}${a.years_exp!=null?' · '+a.years_exp+' ans':''} · inscrit le ${fdate(a.created_at)}</div>
+${pr.phone?`<div class="rowx" style="margin-top:6px"><a href="tel:${esc(pr.phone)}">${prettyPhone(pr.phone)}</a> · <a href="${waLink(pr.phone)}" target="_blank" rel="noopener">WhatsApp</a> · <span class="mut">${esc(pr.full_name||'')}</span></div>`:''}
+${a.bio?`<p class="mut" style="margin:6px 0 0;white-space:pre-line">${esc(a.bio)}</p>`:''}${a.portfolio.length?`<div class="gal">${a.portfolio.slice(0,6).map(x=>`<div><a href="${pubImg(x)}" target="_blank" rel="noopener"><img src="${pubImg(x)}" alt=""></a></div>`).join('')}</div>`:'<p class="mut">Aucune photo de réalisation.</p>'}
+<p>${urls[a.id]?`<a href="${esc(urls[a.id])}" target="_blank" rel="noopener"><b>Voir la pièce d'identité</b></a>`:'<span class="mut">Pièce d\'identité non envoyée.</span>'}</p>
+<label for="note-${a.id}">Note (visible par l'artisan en cas de refus)</label><input id="note-${a.id}" maxlength="300" value="${esc(a.admin_note||'')}">
+<div class="row2">${a.status!=='rejected'?`<button class="btn r" data-act="setstatus" data-v="${a.id}:rejected">Refuser</button>`:'<span></span>'}${a.status!=='verified'?`<button class="btn" data-act="setstatus" data-v="${a.id}:verified">Vérifier</button>`:`<button class="btn g" data-act="setstatus" data-v="${a.id}:pending">Remettre en vérification</button>`}</div></div>`}).join(''):'<div class="empty">Aucun artisan dans cette liste.</div>'}
+<h2>Réinitialiser un mot de passe</h2><p class="mut">Pour un utilisateur qui a oublié son mot de passe : vérifiez son identité par appel ou WhatsApp, puis donnez-lui ce mot de passe temporaire.</p><form data-form="resetpw" novalidate><div class="row2"><div><label for="rp-ph">Numéro de l'utilisateur</label><input id="rp-ph" type="tel" inputmode="tel" required></div><div><label for="rp-pw">Mot de passe temporaire</label><input id="rp-pw" minlength="8" required></div></div><button class="btn g" type="submit">Définir le mot de passe</button></form>`}
+
+async function vAdminJobs(){const g=need(['admin']);if(g)return g;const {data,error}=await sb.from('jobs').select('*,quotes!quotes_job_id_fkey(count)').order('created_at',{ascending:false}).limit(200);if(error)throw error;
+ return `<h1>Toutes les demandes</h1>${data.length?data.map(j=>jobCard(j,'#demande/'+j.id,`<div class="mut" style="margin-top:4px">${j.quotes&&j.quotes[0]?j.quotes[0].count:0} devis · publiée le ${fdate(j.created_at)}</div>`)).join(''):'<div class="empty">Aucune demande pour l\'instant.</div>'}`}
+
+const V={artisans:vArtisans,artisan:vArtisan,connexion:vLogin,nouvelle:vNew,demandes:vDemandes,demande:vDemande,offres:vOffres,offre:vOffre,'mes-devis':vMesDevis,profil:vProfil,compte:vCompte,admin:vAdmin,'admin-jobs':vAdminJobs};
+const NAV={guest:[['artisans','Artisans'],['connexion','Connexion']],client:[['artisans','Artisans'],['demandes','Mes demandes'],['compte','Compte']],artisan:[['offres','Demandes'],['mes-devis','Mes devis'],['profil','Mon profil']],admin:[['admin','Artisans'],['admin-jobs','Demandes'],['compte','Compte']]};
+const home=()=>({guest:'artisans',client:'artisans',artisan:'offres',admin:'admin'}[role()]);
+
+let busy=0;
+async function route(){const my=++busy;let [v,p]=decodeURIComponent(location.hash.slice(1)).split('/');if(!v||!V[v])v=home();
+ app.innerHTML=shell('<div class="spin"></div>',v);let out;
+ try{out=await V[v](p)}catch(e){console.error(e);out=`<h1>Oups</h1><p class="mut">${esc(niceErr(e))}</p><button class="btn g" data-act="reload">Réessayer</button>`}
+ if(my!==busy)return;
+ if(out&&out.redirect){if(location.hash!==out.redirect)location.hash=out.redirect;else route();return}
+ app.innerHTML=shell(out&&out.html!==undefined?out.html:out,v);window.scrollTo(0,0)}
+function shell(body,v){const r=role(),cur=({artisan:'artisans',nouvelle:r==='client'?'demandes':'artisans',demande:r==='admin'?'admin-jobs':'demandes',offre:'offres'})[v]||v;
+ return `<header><a href="#${home()}">Chantier<i>.bj</i></a>${r!=='guest'?`<span class="chiprole">${({client:'Client',artisan:'Artisan',admin:'Admin'})[r]}</span>`:'<a href="/" style="font-size:14px;font-weight:600">chantier.bj</a>'}</header><main>${body}<p class="foot">Pilote Chantier.bj · <a href="/">À propos</a></p></main><nav>${NAV[r].map(([k,l])=>`<a href="#${k}" class="${cur===k?'on':''}">${l}</a>`).join('')}</nav>`}
+
+// ===== Actions =====
+const A={
+ reload:()=>route(),
+ ftrade:v=>{S.filt.trade=v;route()},
+ authtab:v=>{S.authTab=v;route()},
+ admintab:v=>{S.adminTab=v;route()},
+ logout:async()=>{await sb.auth.signOut();S.user=S.profile=S.artisan=null;S.authTab='login';location.hash='#artisans';route();toast('Vous êtes déconnecté.')},
+ accept:async v=>{const id=+v;if(S.confirmQ!==id){S.confirmQ=id;return route()}const {error}=await sb.rpc('accept_quote',{p_quote:id});S.confirmQ=null;if(error)return fail(error);toast('Devis accepté. Vous pouvez maintenant contacter l\'artisan.');route()},
+ canceljob:async v=>{if(S.confirmCancel!==v){S.confirmCancel=v;toast('Touchez encore « Annuler la demande » pour confirmer.');return}const {error}=await sb.from('jobs').update({status:'cancelled'}).eq('id',v);S.confirmCancel=null;if(error)return fail(error);toast('Demande annulée.');route()},
+ done:async v=>{const {error}=await sb.rpc('mark_done',{p_job:+v});if(error)return fail(error);toast('Merci, c\'est noté.');route()},
+ delphoto:async v=>{const a=S.artisan;await sb.storage.from('portfolio').remove([v]);const {data,error}=await sb.from('artisans').update({portfolio:a.portfolio.filter(x=>x!==v)}).eq('id',a.id).select().single();if(error)return fail(error);S.artisan=data;route()},
+ setstatus:async v=>{const [id,st]=v.split(':');const note=(document.getElementById('note-'+id)||{}).value||null;const {error}=await sb.rpc('admin_set_artisan_status',{p_artisan:id,p_status:st,p_note:note});if(error)return fail(error);toast(st==='verified'?'Artisan vérifié : son profil est en ligne.':st==='rejected'?'Profil refusé.':'Remis en vérification.');route()}
+};
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const F={
+ login:async()=>{const d=normPhone(val('l-ph')),pw=document.getElementById('l-pw').value;if(!d)return toast(PHONE_HELP);if(!pw)return toast('Entrez votre mot de passe.');
+  const {error}=await sb.auth.signInWithPassword({email:phoneEmail(d),password:pw});if(error)return fail(error);await loadMe();toast('Bienvenue '+(S.profile?S.profile.full_name.split(' ')[0]:'')+' !');location.hash=S.after||'#'+home();S.after=null;route()},
+ signup:async()=>{const r=(document.querySelector('input[name=s-role]:checked')||{}).value||'client',name=val('s-name'),d=normPhone(val('s-ph')),pw=document.getElementById('s-pw').value,city=val('s-city'),country=val('s-country')||'Bénin';
+  if(name.length<2)return toast('Entrez votre nom complet.');if(!d)return toast(PHONE_HELP);if(pw.length<8)return toast('Mot de passe : 8 caractères minimum.');if(!document.getElementById('s-ok').checked)return toast('Cochez la case pour accepter le partage de votre numéro après un devis accepté.');
+  const {data,error}=await sb.auth.signUp({email:phoneEmail(d),password:pw,options:{data:{role:r,full_name:name,phone:'+'+d,city,country}}});if(error)return fail(error);
+  if(!data.session){const {error:e2}=await sb.auth.signInWithPassword({email:phoneEmail(d),password:pw});if(e2)return toast('Compte créé, mais l\'activation est bloquée : l\'administrateur doit désactiver la confirmation par e-mail dans Supabase.')}
+  S.authTab='login';await loadMe();if(r==='artisan'){toast('Compte créé ! Complétez votre profil pour être vérifié.');location.hash='#profil'}else{toast('Compte créé ! Publiez votre première demande.');location.hash=S.after||'#nouvelle';S.after=null}route()},
+ newjob:async f=>{const target=f.dataset.target||null;const title=val('j-title'),desc=val('j-desc');if(title.length<5)return toast('Décrivez votre besoin en une phrase (5 caractères minimum).');if(desc.length<10)return toast('Ajoutez quelques détails (10 caractères minimum).');
+  const row={client_id:uid(),target_artisan:target,trade:document.getElementById('j-trade').value,title,description:desc,city:val('j-city'),quartier:val('j-q')||null,wanted_date:val('j-date')||null,budget:val('j-budget')?Math.max(0,parseInt(val('j-budget'),10)):null,remote:document.getElementById('j-remote').checked};
+  const {data,error}=await sb.from('jobs').insert(row).select('id').single();if(error)return fail(error);toast(target?'Demande envoyée à l\'artisan.':'Demande publiée. Les artisans vérifiés peuvent maintenant vous répondre.');location.hash='#demande/'+data.id},
+ quote:async f=>{const price=parseInt(val('q-p'),10),days=parseInt(val('q-d'),10),msg=val('q-msg');if(!(price>=1000))return toast('Indiquez votre prix total (1 000 FCFA minimum).');if(!(days>=1&&days<=365))return toast('Indiquez la durée en jours.');if(/(\d[\s.\-]?){8,}/.test(msg))return toast('Pas de numéro de téléphone dans le message : il est partagé après acceptation.');
+  const {error}=await sb.from('quotes').insert({job_id:+f.dataset.job,artisan_id:uid(),price,days,materials:document.getElementById('q-m').checked,message:msg});if(error)return fail(error);toast('Devis envoyé. Le client va le comparer.');route()},
+ review:async f=>{const g=n=>+((document.querySelector(`input[name=${n}]:checked`)||{}).value||0);const q=g('r-q'),p=g('r-p'),b=g('r-b');if(!q||!p||!b)return toast('Notez les trois critères (étoiles).');
+  const {error}=await sb.rpc('submit_review',{p_job:+f.dataset.job,p_quality:q,p_punctuality:p,p_budget:b,p_comment:val('r-c')});if(error)return fail(error);toast('Merci ! Votre avis est publié.');route()},
+ artisan:async()=>{const name=val('a-name');if(name.length<2)return toast('Entrez le nom affiché.');const num=id=>val(id)===''?null:Math.max(0,parseInt(val(id),10));
+  const row={display_name:name,trade:val('a-trade'),city:val('a-city'),quartier:val('a-q')||null,bio:val('a-bio'),years_exp:num('a-years'),price_from:num('a-price'),price_unit:val('a-unit')||'jour'};
+  const q=S.artisan?sb.from('artisans').update(row).eq('id',uid()):sb.from('artisans').insert({...row,id:uid()});const {data,error}=await q.select().single();if(error)return fail(error);const first=!S.artisan;S.artisan=data;toast(first?'Profil enregistré. Ajoutez maintenant vos photos et votre pièce d\'identité.':'Profil enregistré.');route()},
+ profile:async()=>{const row={full_name:val('p-name'),city:val('p-city'),country:val('p-country'),email:val('p-email')||null};const {data,error}=await sb.from('profiles').update(row).eq('id',uid()).select().single();if(error)return fail(error);S.profile=data;toast('Enregistré.')},
+ resetpw:async()=>{const d=normPhone(val('rp-ph')),pw=val('rp-pw');if(!d)return toast(PHONE_HELP);if(pw.length<8)return toast('Mot de passe temporaire : 8 caractères minimum.');
+  const {data,error}=await sb.functions.invoke('admin-reset-password',{body:{phone:d,password:pw}});if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(e){}return toast(m)}toast('Mot de passe modifié. Communiquez-le à l\'utilisateur.');document.getElementById('rp-pw').value=''}
+};
+
+async function upload(input){const a=S.artisan;if(!a||!input.files.length)return;const isId=input.id==='up-id';const files=[...input.files].slice(0,isId?1:8-a.portfolio.length);
+ const lbl=document.querySelector(`label[for=${input.id}]`);if(lbl)lbl.textContent='Envoi en cours…';
+ try{const paths=[];for(const f0 of files){if(f0.size>15e6){toast('Fichier trop lourd (15 Mo maximum).');continue}const f=await shrink(f0);const ext=f.type==='application/pdf'?'pdf':f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';const path=`${uid()}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+   const {error}=await sb.storage.from(isId?'id-docs':'portfolio').upload(path,f,{contentType:f.type,upsert:false});if(error)throw error;paths.push(path)}
+  if(!paths.length)return route();const upd=isId?{id_doc_path:paths[0]}:{portfolio:[...a.portfolio,...paths]};const {data,error}=await sb.from('artisans').update(upd).eq('id',a.id).select().single();if(error)throw error;S.artisan=data;toast(isId?'Pièce d\'identité envoyée.':'Photos ajoutées.')}catch(e){fail(e)}route()}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||!A[b.dataset.act])return;e.preventDefault();if(b.disabled)return;b.disabled=true;try{await A[b.dataset.act](b.dataset.v,b)}catch(err){fail(err)}finally{b.disabled=false}});
+document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const btn=f.querySelector('button[type=submit]');if(btn){if(btn.disabled)return;btn.disabled=true}try{await F[f.dataset.form](f)}catch(err){fail(err)}finally{if(btn)btn.disabled=false}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='fcity'){S.filt.city=t.value;route()}else if(t.id==='up-port'||t.id==='up-id')upload(t)});
+window.addEventListener('hashchange',()=>{S.confirmQ=null;route()});
+loadMe().then(route).catch(e=>{fail(e);route()});
+}
+</script>
+</body>
+</html>

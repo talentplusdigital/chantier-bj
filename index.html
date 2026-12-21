@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chantier.bj · Artisans vérifiés, paiement sécurisé</title>
+<meta name="description" content="Trouvez des maçons, soudeurs et menuisiers vérifiés au Bénin. Votre argent reste bloqué en séquestre jusqu'à la validation des travaux. Pour les clients au Bénin et dans la diaspora.">
+<meta property="og:title" content="Chantier.bj · Faites construire en confiance">
+<meta property="og:description" content="Artisans vérifiés, paiement Mobile Money ou carte bloqué jusqu'à la validation des travaux.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a3401d'/%3E%3Cpath d='M14 44h36M20 44V28l12-9 12 9v16' stroke='%23f5c400' stroke-width='6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, plain, trustworthy; a Beninese homeowner or a cousin in Paris should feel safe.
+   IDEA: a site board (panneau de chantier): terre-de-barre clay, hi-vis yellow for the money promise.
+   PICTURE: the real app running in a phone, beside the promise.
+   COLOUR and TYPE: clay #a3401d, charcoal ink, hi-vis yellow #f5c400; Archivo 800 titles, Archivo text.
+   LAYOUT: clay hero with phone; steps; diaspora and artisan bands; sign-up form; FAQ. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0a);--soft:light-dark(#f6f1eb,#1c1511);--ink:light-dark(#1f1915,#f4ece5);--mut:light-dark(#62574f,#b4a69b);--line:light-dark(#e6dcd3,#33271f);--clay:#a3401d;--clayd:#7d2f14;--hv:#f5c400;--ok:light-dark(#1d7a46,#4cc082)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;z-index:10;background:var(--clay);color:#fff}
+header .in{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}.logo i{font-style:normal;color:var(--hv)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
+@media(max-width:760px){nav{display:none}}
+.lang{display:flex;background:rgba(0,0,0,.22);border-radius:10px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font:700 13px Archivo,sans-serif;padding:7px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.lang button.on{background:#fff;color:var(--clayd)}
+.hero{background:var(--clay);color:#fff;padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+h1 mark{background:var(--hv);color:#1f1915;padding:0 .12em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:clamp(18px,2vw,20px);max-width:36em;margin:0 0 26px;opacity:.95}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--hv);color:#1f1915}.btn.w{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn.c{background:var(--clay);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.lang button:focus-visible{outline:3px solid var(--hv);outline-offset:2px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:14px;font-weight:600}
+.pay span{background:rgba(0,0,0,.2);border-radius:999px;padding:5px 12px}
+.phone{justify-self:center;width:min(100%,380px);aspect-ratio:380/720;border-radius:42px;background:#1f1915;padding:12px;box-shadow:0 30px 70px -25px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.12);position:relative}
+.phone iframe{width:100%;height:100%;border:0;border-radius:31px;background:#f4efe9;display:block}
+.phone .cap{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:13px;opacity:.85}
+@media(max-width:600px){.phone{display:none}}
+section{padding:clamp(48px,7vw,96px) 0}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);max-width:40em;margin:0 0 32px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--soft);border-radius:18px;padding:22px 20px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--clay);color:#fff;font-weight:800;margin-bottom:14px}
+.steps li:nth-child(2)::before{background:var(--hv);color:#1f1915}
+.steps b{display:block;font-size:19px;margin-bottom:6px}.steps p{margin:0;color:var(--mut);font-size:16px}
+.band{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px var(--line)}
+.card h3{font-size:24px;margin:0 0 6px;line-height:1.15}
+.card .k{display:inline-block;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ok);-webkit-mask:radial-gradient(circle,#000 0,#000 100%);box-shadow:inset 0 0 0 5px var(--ok)}
+.ticks li::after{content:"";position:absolute;left:6px;top:7px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stages{display:flex;gap:4px;margin:18px 0 6px}.stages span{flex:1;height:10px;border-radius:5px;background:var(--line)}.stages span.on{background:var(--ok)}
+.stages-l{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);gap:4px}
+form{display:grid;gap:14px;max-width:640px}
+fieldset{border:0;padding:0;margin:0}
+legend,label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.who{grid-template-columns:minmax(0,1fr)}}
+.who label{margin:0;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:52px;font-weight:600;background:var(--bg)}
+.who input{accent-color:var(--clay);width:20px;height:20px;margin:0;flex:none}
+.who label:has(input:checked){border-color:var(--clay);box-shadow:inset 0 0 0 1.5px var(--clay)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:16px Archivo,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:50px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+.opt{font-weight:400;color:var(--mut)}
+.hide{display:none}
+.fine{font-size:14px;color:var(--mut);margin:0}
+details{border-top:1px solid var(--line);padding:16px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--clay);font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mut);max-width:46em}
+footer{background:#1f1915;color:#e9dfd6;padding:32px 0;font-size:15px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#fff}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top">Chantier<i>.bj</i></a>
+  <nav>
+    <a href="#comment" data-en="How it works">Comment ça marche</a>
+    <a href="#diaspora" data-en="Diaspora">Diaspora</a>
+    <a href="#artisans" data-en="Tradespeople">Artisans</a>
+    <a href="/demo/" data-en="Demo">Démo</a>
+    <a href="/app/" data-en="Pilot app">Espace pilote</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" class="on">FR</button><button type="button" data-l="en">EN</button></div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="in">
+  <div>
+    <h1 data-en="Build with confidence. <mark>Verified tradespeople, rated by real clients.</mark>">Faites construire en confiance. <mark>Des artisans vérifiés, notés par de vrais clients.</mark></h1>
+    <p class="lead" data-en="Verified masons, welders and carpenters in Benin, with reviews from real clients. Coming soon: your money held safely by Chantier.bj and released only when you approve the work.">Des maçons, soudeurs et menuisiers vérifiés au Bénin, notés par de vrais clients. Bientôt : votre argent gardé en sécurité par Chantier.bj et versé seulement quand vous validez les travaux.</p>
+    <div class="cta">
+      <a class="btn y" href="/app/#connexion/inscription" data-en="Create a free account">Créer mon compte gratuit</a>
+      <a class="btn w" href="/app/#artisans" data-en="See verified tradespeople">Voir les artisans</a>
+    </div>
+    <div class="pay" aria-label="Moyens de paiement bientôt disponibles"><span data-en="Coming soon:">Bientôt :</span><span>MTN MoMo</span><span>Moov Money</span><span>Celtiis Cash</span><span data-en="Visa / Mastercard">Carte Visa / Mastercard</span></div>
+  </div>
+  <div class="phone"><iframe src="/demo/" title="Démonstration de l'application Chantier.bj" loading="lazy"></iframe><div class="cap" data-en="Live demo with sample data">Démo interactive, données fictives</div></div>
+</div></div>
+
+<section id="comment"><div class="in">
+  <h2 data-en="How it works">Comment ça marche</h2>
+  <p class="sub" data-en="Four steps, and your money is protected at every one of them.">Quatre étapes, et votre argent est protégé à chacune d'elles.</p>
+  <ol class="steps">
+    <li><b data-en="Find or post">Trouvez ou publiez</b><p data-en="Browse verified tradespeople, or post your job for free and receive up to 5 quotes.">Parcourez les artisans vérifiés, ou publiez votre demande gratuitement et recevez jusqu'à 5 devis.</p></li>
+    <li><b data-en="Choose and agree">Choisissez et convenez</b><p data-en="Compare quotes and ratings, then get the tradesperson's number. Soon: pay into escrow by Mobile Money or card.">Comparez devis et avis, puis recevez le numéro de l'artisan. Bientôt : paiement en séquestre par Mobile Money ou carte.</p></li>
+    <li><b data-en="Work gets done">Les travaux avancent</b><p data-en="You and the tradesperson both confirm in the app when the job is finished.">Vous et l'artisan confirmez tous les deux dans l'application quand le chantier est terminé.</p></li>
+    <li><b data-en="Rate the work">Notez le travail</b><p data-en="Only finished jobs confirmed by both sides can be reviewed, so every rating comes from a real client.">Seuls les chantiers confirmés terminés par les deux parties peuvent être notés : chaque avis vient d'un vrai client.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="diaspora"><div class="in two">
+  <div>
+    <h2 data-en="Building back home from abroad?">Vous faites construire au pays depuis l'étranger ?</h2>
+    <p class="sub" style="margin-bottom:0" data-en="No more sending money and hoping. With a remote project, every payment is tied to proof that the work was done.">Fini l'argent envoyé sans savoir ce qu'il devient. Avec un projet à distance, chaque paiement dépend de la preuve que le travail est fait.</p>
+  </div>
+  <div class="card">
+    <span class="k" data-en="Remote project · coming soon">Projet à distance · bientôt</span>
+    <h3 data-en="Paid stage by stage, after inspection">Payé étape par étape, après inspection</h3>
+    <div class="stages" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+    <div class="stages-l" aria-hidden="true"><span data-en="Foundations">Fondations</span><span data-en="Walls">Murs</span><span data-en="Slab">Dalle</span><span data-en="Roof">Toiture</span><span data-en="Finishing">Finitions</span></div>
+    <ul class="ticks">
+      <li data-en="Dated, geotagged photos at the end of each stage">Photos datées et géolocalisées à la fin de chaque étape</li>
+      <li data-en="An inspector visits the site before each payment">Un inspecteur visite le chantier avant chaque paiement</li>
+      <li data-en="You release the money yourself, from anywhere">Vous libérez l'argent vous-même, où que vous soyez</li>
+      <li data-en="Pay by card, follow prices in euros or dollars">Paiement par carte, prix affichés en euros ou en dollars</li>
+      <li data-en="A relative can follow the work but never touch the money">Un proche peut suivre le chantier, sans jamais toucher à l'argent</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="artisans"><div class="in two">
+  <div class="card">
+    <span class="k" data-en="For tradespeople">Pour les artisans</span>
+    <h3 data-en="Find new clients, build your reputation">Trouvez de nouveaux clients, bâtissez votre réputation</h3>
+    <ul class="ticks">
+      <li data-en="Free sign-up and free quotes during the pilot">Inscription et devis gratuits pendant le pilote</li>
+      <li data-en="Coming soon: client money secured before you start">Bientôt : l'argent du client sécurisé avant que vous commenciez</li>
+      <li data-en="Job requests in your trade and your city, by SMS">Des demandes dans votre métier et votre ville, par SMS</li>
+      <li data-en="A profile with real reviews that builds your reputation">Un profil avec de vrais avis qui construit votre réputation</li>
+      <li data-en="The client's number shared as soon as they accept your quote">Le numéro du client partagé dès qu'il accepte votre devis</li>
+    </ul>
+  </div>
+  <div>
+    <h2 data-en="Masons, welders, carpenters: sign up early">Maçons, soudeurs, menuisiers : inscrivez-vous tôt</h2>
+    <p class="sub" data-en="Free sign-up. Create your profile, add photos of your work and your ID: once verified, you receive client requests in your trade.">Inscription gratuite. Créez votre profil, ajoutez des photos de vos réalisations et votre pièce d'identité : une fois vérifié, vous recevez les demandes des clients de votre métier.</p>
+    <a class="btn c" href="/app/#connexion/inscription-artisan" data-en="Sign up as a tradesperson">M'inscrire comme artisan</a>
+  </div>
+</div></section>
+
+<section class="band" id="inscription"><div class="in">
+  <h2 data-en="Not in Cotonou yet? Join the list">Pas encore à Cotonou ? Rejoignez la liste</h2>
+  <p class="sub" data-en="We'll contact you on WhatsApp when Chantier.bj opens in your city.">Nous vous contacterons sur WhatsApp à l'ouverture de Chantier.bj dans votre ville.</p>
+  <form name="liste-attente" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="liste-attente">
+    <p class="hide"><label>Ne pas remplir <input name="bot-field"></label></p>
+    <fieldset><legend data-en="I am…">Je suis…</legend>
+      <div class="who">
+        <label><input type="radio" name="profil" value="client-benin" required checked> <span data-en="A client in Benin">Client au Bénin</span></label>
+        <label><input type="radio" name="profil" value="client-diaspora"> <span data-en="A client abroad">Client à l'étranger</span></label>
+        <label><input type="radio" name="profil" value="artisan"> <span data-en="A tradesperson">Artisan</span></label>
+      </div>
+    </fieldset>
+    <div class="row2">
+      <div><label for="f-nom" data-en="Full name">Nom complet</label><input id="f-nom" type="text" name="nom" required autocomplete="name"></div>
+      <div><label for="f-wa" data-en="WhatsApp number">Numéro WhatsApp</label><input id="f-wa" type="tel" name="whatsapp" required autocomplete="tel" placeholder="+229 01 XX XX XX XX"></div>
+    </div>
+    <div class="row2">
+      <div><label for="f-mail"><span data-en="Email">E-mail</span> <span class="opt" data-en="(optional)">(facultatif)</span></label><input id="f-mail" type="email" name="email" autocomplete="email"></div>
+      <div id="w-ville"><label for="f-ville" data-en="City in Benin">Ville au Bénin</label><select id="f-ville" name="ville"><option>Cotonou</option><option>Abomey-Calavi</option><option>Porto-Novo</option><option>Parakou</option><option>Bohicon</option><option value="autre" data-en="Other">Autre</option></select></div>
+    </div>
+    <div class="row2">
+      <div id="w-pays" class="hide"><label for="f-pays" data-en="Country where you live">Pays de résidence</label><input id="f-pays" type="text" name="pays" placeholder="France, États-Unis, Canada…"></div>
+      <div id="w-metier" class="hide"><label for="f-metier" data-en="Your trade">Votre métier</label><select id="f-metier" name="metier"><option value="maconnerie" data-en="Masonry">Maçonnerie</option><option value="soudure" data-en="Welding">Soudure</option><option value="menuiserie" data-en="Carpentry">Menuiserie</option><option value="autre" data-en="Other">Autre</option></select></div>
+    </div>
+    <div><label for="f-projet"><span data-en="Your project or question">Votre projet ou votre question</span> <span class="opt" data-en="(optional)">(facultatif)</span></label><textarea id="f-projet" name="projet" rows="3"></textarea></div>
+    <div><button class="btn y" type="submit" data-en="Join the list">M'inscrire</button></div>
+    <p class="fine" data-en="We only use your details to tell you about the launch. No spam, no sharing.">Vos coordonnées servent uniquement à vous prévenir du lancement. Pas de spam, aucun partage.</p>
+  </form>
+</div></section>
+
+<section id="faq"><div class="in">
+  <h2 data-en="Questions">Questions fréquentes</h2>
+  <details><summary data-en="Is Chantier.bj open?">Chantier.bj est-il ouvert ?</summary><p data-en="Yes, as a pilot. Clients and tradespeople can create an account today. During the pilot, you pay the tradesperson directly; protected payment through the platform comes next.">Oui, en phase pilote. Clients et artisans peuvent créer un compte dès aujourd'hui. Pendant le pilote, vous payez l'artisan directement ; le paiement protégé par la plateforme arrive ensuite.</p></details>
+  <details><summary data-en="How much does it cost?">Combien ça coûte ?</summary><p data-en="Signing up and posting a job are free. A small fee applies only to jobs paid through the platform. Exact rates will be published at launch.">L'inscription et la publication d'une demande sont gratuites. Des frais modestes s'appliquent uniquement aux chantiers payés via la plateforme. Les tarifs exacts seront publiés au lancement.</p></details>
+  <details><summary data-en="What happens if the work is badly done?">Que se passe-t-il si le travail est mal fait ?</summary><p data-en="Contact our team: we mediate between you and the tradesperson, and your review stays on their profile. Once protected payment is live, the money will stay blocked until the problem is solved.">Contactez notre équipe : nous faisons la médiation entre vous et l'artisan, et votre avis reste sur son profil. Avec le paiement protégé, bientôt disponible, l'argent restera bloqué jusqu'à la résolution du problème.</p></details>
+  <details><summary data-en="Which trades and cities?">Quels métiers et quelles villes ?</summary><p data-en="We start with masonry, welding and carpentry in Cotonou, then Abomey-Calavi, Porto-Novo, Parakou and Bohicon.">Nous commençons par la maçonnerie, la soudure et la menuiserie à Cotonou, puis Abomey-Calavi, Porto-Novo, Parakou et Bohicon.</p></details>
+  <details><summary data-en="How are tradespeople verified?">Comment les artisans sont-ils vérifiés ?</summary><p data-en="We check each tradesperson's identity and past work before their profile goes live. After that, their reputation is built only from reviews of paid jobs.">Nous vérifions l'identité et les réalisations de chaque artisan avant la mise en ligne de son profil. Ensuite, sa réputation se construit uniquement avec les avis de chantiers payés.</p></details>
+</div></section>
+</main>
+
+<footer><div class="in"><span>© 2026 Chantier.bj</span><span><a href="/demo/" data-en="Demo">Démo</a> · <a href="#inscription" data-en="Waiting list">Liste d'attente</a></span></div></footer>
+
+<script>
+{
+const els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.fr=e.innerHTML);
+const setLang=l=>{els.forEach(e=>e.innerHTML=l==='en'?e.dataset.en:e.dataset.fr);document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('cbj-lang',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem('cbj-lang')}catch(e){}
+if(saved==='en'||(!saved&&!/^fr/i.test(navigator.language||'fr')))setLang('en');
+const show=()=>{const p=(document.querySelector('input[name=profil]:checked')||{}).value;document.getElementById('w-pays').classList.toggle('hide',p!=='client-diaspora');document.getElementById('w-metier').classList.toggle('hide',p!=='artisan');document.querySelector('#w-ville label').innerHTML=(p==='client-diaspora'?(document.documentElement.lang==='en'?'City of the project':'Ville du chantier'):(document.documentElement.lang==='en'?'City in Benin':'Ville au Bénin'))};
+document.querySelectorAll('input[name=profil]').forEach(r=>r.addEventListener('change',show));
+document.querySelectorAll('a[href="#inscription"]').forEach(a=>a.addEventListener('click',()=>{if(/artisan/i.test(a.textContent)||a.classList.contains('c')){const r=document.querySelector('input[value=artisan]');r.checked=true;show()}}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',show));
+show();
+}
+</script>
+</body>
+</html>
