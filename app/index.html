@@ -161,7 +161,7 @@ ${t==='login'?`<form data-form="login" novalidate><label for="l-ph">Numéro de t
 <label for="s-ph">Numéro de téléphone (WhatsApp de préférence)</label><input id="s-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01 XX XX XX XX · ou +1 …, +33 …" required><p class="mut" style="margin:5px 0 0">Vous vivez hors du Bénin ? Commencez par l'indicatif de votre pays : +1 (États-Unis, Canada), +33 (France)…</p>
 <label for="s-pw">Mot de passe (8 caractères minimum)</label><input id="s-pw" type="password" autocomplete="new-password" minlength="8" required>
 <div class="row2"><div><label for="s-city">Ville du chantier ou de l'atelier</label><select id="s-city">${cityOpts('Cotonou')}</select></div><div><label for="s-country">Pays où vous vivez</label><input id="s-country" value="Bénin" autocomplete="country-name"></div></div>
-<label class="check"><input id="s-ok" type="checkbox"> J'accepte que mon numéro soit partagé avec l'autre partie uniquement après acceptation d'un devis.</label>
+<label class="check"><input id="s-ok" type="checkbox"> <span>J'accepte les <a href="/conditions.html" target="_blank" rel="noopener">conditions d'utilisation et la politique de confidentialité</a>. Mon numéro n'est partagé avec l'autre partie qu'après acceptation d'un devis.</span></label>
 <button class="btn" type="submit">Créer mon compte</button></form><p class="mut" style="margin-top:12px">Vous vous connecterez ensuite avec ce numéro et ce mot de passe. Aucun SMS n'est envoyé.</p>`}`}
 
 async function vNew(target){const g=need(['client'],'#nouvelle'+(target?'/'+target:''));if(g)return g;let a=null;
@@ -272,7 +272,7 @@ async function route(){const my=++busy;let [v,p]=decodeURIComponent(location.has
  if(out&&out.redirect){if(location.hash!==out.redirect)location.hash=out.redirect;else route();return}
  app.innerHTML=shell(out&&out.html!==undefined?out.html:out,v);window.scrollTo(0,0)}
 function shell(body,v){const r=role(),cur=({artisan:'artisans',nouvelle:r==='client'?'demandes':'artisans',demande:r==='admin'?'admin-jobs':'demandes',offre:'offres'})[v]||v;
- return `<header><a href="#${home()}">Chantier<i>.bj</i></a>${r!=='guest'?`<span class="chiprole">${({client:'Client',artisan:'Artisan',admin:'Admin'})[r]}</span>`:'<a href="/" style="font-size:14px;font-weight:600">chantier.bj</a>'}</header><main>${body}<p class="foot">Pilote Chantier.bj · <a href="/">À propos</a></p></main><nav>${NAV[r].map(([k,l])=>`<a href="#${k}" class="${cur===k?'on':''}">${l}</a>`).join('')}</nav>`}
+ return `<header><a href="#${home()}">Chantier<i>.bj</i></a>${r!=='guest'?`<span class="chiprole">${({client:'Client',artisan:'Artisan',admin:'Admin'})[r]}</span>`:'<a href="/" style="font-size:14px;font-weight:600">chantier.bj</a>'}</header><main>${body}<p class="foot">Pilote Chantier.bj · <a href="/">À propos</a> · <a href="/conditions.html">Conditions</a>${r==='artisan'||r==='guest'?' · <a href="/guide-artisan.html">Guide artisan</a>':''}</p></main><nav>${NAV[r].map(([k,l])=>`<a href="#${k}" class="${cur===k?'on':''}">${l}</a>`).join('')}</nav>`}
 
 // ===== Actions =====
 const A={
@@ -292,7 +292,7 @@ const F={
  login:async()=>{const d=normPhone(val('l-ph')),pw=document.getElementById('l-pw').value;if(!d)return toast(PHONE_HELP);if(!pw)return toast('Entrez votre mot de passe.');
   const {error}=await sb.auth.signInWithPassword({email:phoneEmail(d),password:pw});if(error)return fail(error);await loadMe();toast('Bienvenue '+(S.profile?S.profile.full_name.split(' ')[0]:'')+' !');location.hash=S.after||'#'+home();S.after=null;route()},
  signup:async()=>{const r=(document.querySelector('input[name=s-role]:checked')||{}).value||'client',name=val('s-name'),d=normPhone(val('s-ph')),pw=document.getElementById('s-pw').value,city=val('s-city'),country=val('s-country')||'Bénin';
-  if(name.length<2)return toast('Entrez votre nom complet.');if(!d)return toast(PHONE_HELP);if(pw.length<8)return toast('Mot de passe : 8 caractères minimum.');if(!document.getElementById('s-ok').checked)return toast('Cochez la case pour accepter le partage de votre numéro après un devis accepté.');
+  if(name.length<2)return toast('Entrez votre nom complet.');if(!d)return toast(PHONE_HELP);if(pw.length<8)return toast('Mot de passe : 8 caractères minimum.');if(!document.getElementById('s-ok').checked)return toast('Cochez la case pour accepter les conditions d\'utilisation.');
   const {data,error}=await sb.auth.signUp({email:phoneEmail(d),password:pw,options:{data:{role:r,full_name:name,phone:'+'+d,city,country}}});if(error)return fail(error);
   if(!data.session){const {error:e2}=await sb.auth.signInWithPassword({email:phoneEmail(d),password:pw});if(e2)return toast('Compte créé, mais l\'activation est bloquée : l\'administrateur doit désactiver la confirmation par e-mail dans Supabase.')}
   S.authTab='login';await loadMe();if(r==='artisan'){toast('Compte créé ! Complétez votre profil pour être vérifié.');location.hash='#profil'}else{toast('Compte créé ! Publiez votre première demande.');location.hash=S.after||'#nouvelle';S.after=null}route()},
