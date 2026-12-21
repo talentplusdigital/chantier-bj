@@ -221,7 +221,7 @@ const setLang=l=>{els.forEach(e=>e.innerHTML=l==='en'?e.dataset.en:e.dataset.fr)
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 let saved=null;try{saved=localStorage.getItem('cbj-lang')}catch(e){}
 if(saved==='en'||(!saved&&!/^fr/i.test(navigator.language||'fr')))setLang('en');
-const show=()=>{const p=(document.querySelector('input[name=profil]:checked')||{}).value;document.getElementById('w-pays').classList.toggle('hide',p!=='client-diaspora');document.getElementById('w-metier').classList.toggle('hide',p!=='artisan');document.querySelector('#w-ville label').innerHTML=(p==='client-diaspora'?(document.documentElement.lang==='en'?'City of the project':'Ville du chantier'):(document.documentElement.lang==='en'?'City in Benin':'Ville au Bénin'))};
+const show=()=>{const p=(document.querySelector('input[name=profil]:checked')||{}).value;const tog=(id,on)=>{const w=document.getElementById(id);w.classList.toggle('hide',!on);w.querySelectorAll('input,select').forEach(i=>i.disabled=!on)};tog('w-pays',p==='client-diaspora');tog('w-metier',p==='artisan');document.querySelector('#w-ville label').innerHTML=(p==='client-diaspora'?(document.documentElement.lang==='en'?'City of the project':'Ville du chantier'):(document.documentElement.lang==='en'?'City in Benin':'Ville au Bénin'))};
 document.querySelectorAll('input[name=profil]').forEach(r=>r.addEventListener('change',show));
 document.querySelectorAll('a[href="#inscription"]').forEach(a=>a.addEventListener('click',()=>{if(/artisan/i.test(a.textContent)||a.classList.contains('c')){const r=document.querySelector('input[value=artisan]');r.checked=true;show()}}));
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',show));
