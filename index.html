@@ -29,6 +29,9 @@ header .in{display:flex;align-items:center;gap:20px;min-height:64px}
 .logo{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}.logo i{font-style:normal;color:var(--hv)}
 nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
 @media(max-width:760px){nav{display:none}}
+.hlogin{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:10px;background:#fff;color:var(--clayd);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.hlogin:focus-visible{outline:3px solid var(--hv);outline-offset:2px}
+@media(max-width:380px){header .in{gap:10px}.hlogin{padding:0 10px}}
 .lang{display:flex;background:rgba(0,0,0,.22);border-radius:10px;padding:3px}
 .lang button{border:0;background:none;color:#fff;font:700 13px Archivo,sans-serif;padding:7px 10px;border-radius:8px;cursor:pointer;min-height:36px}
 .lang button.on{background:#fff;color:var(--clayd)}
@@ -100,6 +103,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}fo
     <a href="/demo/" data-en="Demo">Démo</a>
     <a href="/app/" data-en="Pilot app">Espace pilote</a>
   </nav>
+  <a class="hlogin" href="/app/#connexion" data-en="Log in">Se connecter</a>
   <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" class="on">FR</button><button type="button" data-l="en">EN</button></div>
 </div></header>
 
